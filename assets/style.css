@@ -1,0 +1,151 @@
+body {
+	overflow-x: hidden;
+}
+
+main {
+	color: var(--bs-fg-1);
+}
+
+.btn-dl {
+	background: var(--bs-bg-4);
+}
+
+.sidebar {
+	position: absolute;
+	transition: transform ease-in-out 0.3s;
+	max-width: calc(100vh - 48px);
+	height: 100%;
+	z-index: 20;
+}
+
+.taglist {
+	white-space-collapse: discard;
+	font-size: 0;
+}
+
+.tag {
+	display: inline-block;
+	border-width: 1px;
+	padding: 2px 4px;
+	margin-right: 3px;
+	margin-bottom: 3px;
+	border-radius: 4px;
+	font-size: 0.875rem;
+}
+
+.tag-1 {
+	background: #0000FF77;
+	border-color: #0000FFFF;
+}
+
+.tag-2 {
+	background: #FF00FF77;
+	border-color: #FF00FFFF;
+}
+
+.tag-3 {
+	background: #00FF3377;
+	border-color: #00FF33FF;
+}
+
+.tag-c {
+	background: #FF000077;
+	border-color: #FF0000FF;
+}
+
+.sidebar-left {
+	border-right: 1px solid var(--bs-bg-4);
+}
+
+.sidebar-right {
+	right: 0;
+	border-left: 1px solid var(--bs-bg-4);
+}
+
+.sidebar-left.collapsed {
+	transform: translateX(-100%);
+}
+
+.sidebar-right.collapsed {
+	transform: translateX(100%);
+}
+
+.sidebar .toggle-btn {
+	position: absolute;
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	top: 7px;
+	border-radius: 50px;
+	border: 1px solid var(--bs-bg-4);
+	color: var(--bs-bg-1);
+	background: var(--bs-bg-fg);
+	z-index: 20;
+	box-sizing: border-box;
+}
+
+.toggle-btn-left {
+	right: -41px;
+}
+
+.toggle-btn-right {
+	left: -41px;
+}
+
+.sidebar.collapsed .hide-on-collapsed {
+	display: none;
+}
+
+.sidebar:not(.collapsed) .show-on-collapsed {
+	display: none;
+}
+
+.btn-toggle {
+	padding: .25rem .5rem;
+	font-weight: 600;
+	color: var(--bs-fg-1);
+	background-color: transparent;
+}
+.btn-toggle:hover,
+.btn-toggle:focus {
+	color: color-mix(in oklab, var(--bs-fg-1), transparent 15%);
+	background-color: var(--bs-bg-3);
+}
+
+.btn-toggle::before {
+	width: 1.25em;
+	line-height: 0;
+	content: "\f054";
+    font-family: "Font Awesome 6 Free";
+	transition: transform .35s ease;
+	transform-origin: .5em 50%;
+}
+
+[data-bs-theme="dark"] .btn-toggle::before {
+	content: "\f054";
+    font-family: "Font Awesome 6 Free";
+}
+
+.btn-toggle[aria-expanded="true"] {
+	color: color-mix(var(--bs-fg-1), transparent 15%);
+}
+.btn-toggle[aria-expanded="true"]::before {
+	transform: rotate(90deg);
+}
+
+.btn-toggle-nav a,
+.btn-toggle-nav span {
+	padding: .1875rem .5rem;
+	margin-top: .125rem;
+	margin-left: 1.25rem;
+}
+.btn-toggle-nav a:hover,
+.btn-toggle-nav a:focus,
+.btn-toggle-nav span:hover,
+.btn-toggle-nav span:focus {
+	background-color: var(--bs-bg-3);
+}
+
+.scrollarea {
+	overflow-y: auto;
+}
