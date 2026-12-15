@@ -17,7 +17,7 @@
 	</head>
 	<body class="d-flex flex-column h-100 loading">
 		<!-- Begin page content -->
-		<main class="d-flex flex-nowrap overflow-x-auto overflow-y-hidden max-h-100 vh-100">
+		<main class="d-flex flex-nowrap overflow-x-auto max-h-100 vh-100">
 			<!-- task list -->
 			<nav class="sidebar sidebar-left collapsed d-flex flex-column align-items-stretch flex-shrink-0 bg-1" style="width: 380px;">
 				<button id="todo-btn" class="toggle-btn toggle-btn-left" onclick="toggleSidebar(this)">
@@ -76,219 +76,226 @@
 				<div id="settings-list">
 					<ul class="list-unstyled ps-0">
 						<li class="mb-1">
-							<button class="btn btn-toggle d-inline-flex align-items-center rounded border-0" data-bs-toggle="collapse" data-bs-target="#site-collapse" aria-expanded="true">Site settings</button>
+							<button class="btn btn-toggle d-inline-flex align-items-center rounded border-0" data-bs-toggle="collapse" data-bs-target="#site-collapse" aria-expanded="true">
+								Site settings
+							</button>
 							<div class="collapse show" id="site-collapse">
 								<ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small">
-									<li><span class="theme-inverse d-inline-flex text-decoration-none rounded">Setting 1</li>
-										<li><span class="theme-inverse d-inline-flex text-decoration-none rounded">Setting 2</span></li>
-										<li><span class="theme-inverse d-inline-flex text-decoration-none rounded">Setting 3</span></li>
-									</ul>
-								</div>
-							</li>
-						</ul>
-						<ul class="list-unstyled ps-0">
-							<li class="mb-1">
-								<button class="btn btn-toggle d-inline-flex align-items-center rounded border-0" data-bs-toggle="collapse" data-bs-target="#category-collapse" aria-expanded="true">Category settings</button>
-								<div class="collapse show" id="category-collapse">
-									<ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small">
-										<li><span class="theme-inverse d-inline-flex text-decoration-none rounded">Setting 1</li>
-											<li><span class="theme-inverse d-inline-flex text-decoration-none rounded">Setting 2</span></li>
-											<li><span class="theme-inverse d-inline-flex text-decoration-none rounded">Setting 3</span></li>
-										</ul>
-									</div>
-								</li>
-							</ul>
-							<ul class="list-unstyled ps-0">
-								<li class="mb-1">
-									<button class="btn btn-toggle d-inline-flex align-items-center rounded border-0" data-bs-toggle="collapse" data-bs-target="#randomizer-collapse" aria-expanded="true">Randomizer settings</button>
-									<div class="collapse show" id="randomizer-collapse">
-										<ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small">
-											<li><span class="theme-inverse d-inline-flex text-decoration-none rounded">Setting 1</li>
-												<li><span class="theme-inverse d-inline-flex text-decoration-none rounded">Setting 2</span></li>
-												<li><span class="theme-inverse d-inline-flex text-decoration-none rounded">Setting 3</span></li>
-											</ul>
-										</div>
-									</li>
+									<li><span class="theme-inverse d-inline-flex text-decoration-none rounded">Setting 1</span></li>
+									<li><span class="theme-inverse d-inline-flex text-decoration-none rounded">Setting 2</span></li>
+									<li><span class="theme-inverse d-inline-flex text-decoration-none rounded">Setting 3</span></li>
 								</ul>
-								<hr>
-								<div class="row px-5">
-									<h4 class="mb-4 text-center">Import/Export Data</h5>
-									<div class="col-6">
-										<button class="btn btn-dl btn-full" onclick="download_data()">
-											<i class="fas fa-file-export"></i>
-											Export Data
-										</button>
-									</div>
-									<div class="col-6">
-										<button class="btn btn-dl btn-full" data-bs-toggle="dialog" data-bs-target="#importDialog">
-											<i class="fas fa-file-import"></i>
-											Import Data
-										</button>
-									</div>
-								</div>
 							</div>
-						</nav>
-						
-						<!-- main container -->
-						<div class="container">
-							<h1 class="mt-5">RanDRAWmizer</h1>
-							<div class="container my-5">
-								<div class="position-relative p-5 text-center fg-secondary bg-body border border-dashed rounded-5 generator-container d-flex flex-column justify-content-center">
-									<div class="generator-container-content">
-										<div id="generator-content-starter" class="d-flex flex-column justify-content-center align-items-center">
-											<h1 class="fg-emphasis-inverse">Ready to draw?</h1>
-											<button type="button" class="btn-solid theme-success w-50 mt-4" onclick="start_randomizer()">START RANDOMIZER</button>
-											<div class="row w-50 mt-4">
-												<div class="col-6">
-													<button type="button" class="btn-solid theme-secondary w-100" onclick="toggleSidebar($('#todo-btn')[0])">Open To-Do List</button>
-												</div>
-												<div class="col-6">
-													<button type="button" class="btn-solid theme-secondary w-100" onclick="toggleSidebar($('#settings-btn')[0])">Change settings</button>
-												</div>
-											</div>
-										</div>
-										<div>
-											Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.  
-											
-											Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi. Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat.  
-											
-											Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.  
-											
-											Nam liber tempor cum soluta nobis eleifend option congue nihil imperdiet doming id quod mazim placerat facer possim assum. Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat.  
-											
-											Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis.   
-											
-										</div>
-									</div>
-								</div>
+						</li>
+					</ul>
+					<ul class="list-unstyled ps-0">
+						<li class="mb-1">
+							<button class="btn btn-toggle d-inline-flex align-items-center rounded border-0" data-bs-toggle="collapse" data-bs-target="#category-collapse" aria-expanded="true">
+								Category settings
+							</button>
+							<div class="collapse show" id="category-collapse">
+								<ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small">
+									<li><span class="theme-inverse d-inline-flex text-decoration-none rounded">Setting 1</span></li>
+									<li><span class="theme-inverse d-inline-flex text-decoration-none rounded">Setting 2</span></li>
+									<li><span class="theme-inverse d-inline-flex text-decoration-none rounded">Setting 3</span></li>
+								</ul>
 							</div>
-							<div class="container my-5">
-								<div class="position-relative p-5 text-center fg-secondary bg-body border border-dashed rounded-5">
-									<h1 class="fg-emphasis-inverse">Keywords</h1>
-									<div class="mb-5">
-										TODO: Keyword Add menu, Summary etc...
-									</div>
-									<div id="folders">
-										<div id="nofolder" class="group not-sortable">
-											<h3>No folder</h3>
-											<div>
-												<p>Hello World.</p>
-											</div>
-										</div>
-										<div class="group">
-											<h3>Tmp Folder 1</h3>
-											<div>
-												<p>Hello World.</p>
-											</div>
-										</div>
-										<div class="group">
-											<h3>Tmp Folder 2</h3>
-											<div>
-												<p>Hello World.</p>
-											</div>
-										</div>
-										<div id="curses" class="group not-sortable">
-											<h3>Curses</h3>
-											<div>
-												<p>Hello World.</p>
-											</div>
-										</div>
-									</div>
-									<div class="row">
-										<div class="col-10">
-											<input type="text" id="addfolder" class="form-control" placeholder="Add new folder...">
-										</div>
-										<div class="col-2">
-											<button class="btn-solid theme-success w-100" onclick="addFolder()"><i class="fas fa-plus-circle"></i> Add Folder</button>
-										</div>
-									</div>
+						</li>
+					</ul>
+					<ul class="list-unstyled ps-0">
+						<li class="mb-1">
+							<button class="btn btn-toggle d-inline-flex align-items-center rounded border-0" data-bs-toggle="collapse" data-bs-target="#randomizer-collapse" aria-expanded="true">
+								Randomizer settings
+							</button>
+							<div class="collapse show" id="randomizer-collapse">
+								<ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small">
+									<li><span class="theme-inverse d-inline-flex text-decoration-none rounded">Setting 1</span></li>
+									<li><span class="theme-inverse d-inline-flex text-decoration-none rounded">Setting 2</span></li>
+									<li><span class="theme-inverse d-inline-flex text-decoration-none rounded">Setting 3</span></li>
+								</ul>
+							</div>
+						</li>
+					</ul>
+					<hr>
+					<div class="row px-5">
+						<h4 class="mb-4 text-center">Import/Export Data</h5>
+						<div class="col-6">
+							<button class="btn btn-dl btn-full" onclick="download_data()">
+								<i class="fas fa-file-export"></i>
+								Export Data
+							</button>
+						</div>
+						<div class="col-6">
+							<button class="btn btn-dl btn-full" data-bs-toggle="dialog" data-bs-target="#importDialog">
+								<i class="fas fa-file-import"></i>
+								Import Data
+							</button>
+						</div>
+					</div>
+				</div>
+			</ul>
+		</nav>
+		
+		<!-- main container -->
+		<div class="container pb-5">
+			<h1 class="mt-5">RanDRAWmizer</h1>
+			<div class="container my-5">
+				<div class="position-relative p-5 text-center fg-secondary bg-body border border-dashed rounded-5 generator-container d-flex flex-column justify-content-center">
+					<div class="generator-container-content">
+						<div id="generator-content-starter" class="d-flex flex-column justify-content-center align-items-center">
+							<h1 class="fg-emphasis-inverse">Ready to draw?</h1>
+							<button type="button" class="btn-solid theme-success w-50 mt-4" onclick="start_randomizer()">START RANDOMIZER</button>
+							<div class="row w-50 mt-4">
+								<div class="col-6">
+									<button type="button" class="btn-solid theme-secondary w-100" onclick="toggleSidebar($('#todo-btn')[0])">Open To-Do List</button>
+								</div>
+								<div class="col-6">
+									<button type="button" class="btn-solid theme-secondary w-100" onclick="toggleSidebar($('#settings-btn')[0])">Change settings</button>
 								</div>
 							</div>
 						</div>
-						
-						<!-- dialog elements -->
-						<dialog id="dataNoticeDialog" class="dialog rounded-4 shadow w-340px">
-							<div class="dialog-header border-0">
-								<h1 class="dialog-title">Data notice</h1>
-								<button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
-							</div>
-							<div class="dialog-body pt-0 border-bottom">
-								<p>This tool works 100% within your own browser and uses your browser cache to save data. No cookies are used and no data is transferred to any server or online service.</p>
-								<p>That also means that you cannot transfer data between two different browsers or devices.</p>
-								<p>For safety reasons, the maximum storage size for this tool is limited to 3MB - however, this should be more than sufficient for most users.</p>
-								<p class="fst-italic">If you want to clear your user data, you can do so using the button below.</p>
-								<p><b>WARNING:</b> Clearing browser data will also clear the data saved on this site! Export your keywords and to do list if you want to keep them! (Keywords can then be imported again)</p>
-								<h5>Currently used data</h5>
-								<div id="dataUsage" class="progress" role="progressbar" aria-label="Data usage" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
-									<div class="progress-bar" style="width: 10%">10%</div>
-								</div>
-							</div>
-							<div class="dialog-footer flex-column border-0">
-								<button type="button" class="btn-solid theme-danger w-100" onclick="clearData()">Clear data & reload</button>
-								<button type="button" class="btn-solid theme-secondary w-100" data-bs-dismiss="dialog">Close</button>
-							</div>
-						</dialog>
-						
-						<dialog id="helpDialog" class="dialog rounded-4 shadow w-340px">
-							<div class="dialog-header border-0">
-								<h1 class="dialog-title">How to use</h1>
-								<button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
-							</div>
-							<div class="dialog-body pt-0 border-bottom">
-								INSERT DESCRIPTION HERE
-							</div>
-							<div class="dialog-footer flex-column border-0">
-								<button type="button" class="btn-solid theme-secondary w-100" data-bs-dismiss="dialog">Close</button>
-							</div>
-						</dialog>
-						
-						<dialog id="importDialog" class="dialog rounded-4 shadow w-340px">
-							<div class="dialog-header border-0">
-								<h1 class="dialog-title">Import Data</h1>
-								<button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
-							</div>
-							<div class="dialog-body pt-0 border-bottom">
-								<p>If you have previously exported data from this tool, you can import it here!</p>
-								<h5>What to import?</h5>
-								<p><label for="import_settings"><input type="checkbox" /> Settings</label></p>
-								<p><label for="import_keywords"><input type="checkbox" /> Keywords</label></p>
-								<p><label for="import_todos"><input type="checkbox" /> To-Do List</label></p>
-								<h5>Select file</h5>
-								<p><input type="file" class="form-control" id="import_file" accept="application/json"></p>
-							</div>
-							<div class="dialog-footer flex-column border-0">
-								<button type="button" class="btn-solid theme-success w-100" onclick="importData()">Import data & reload</button>
-								<button type="button" class="btn-solid theme-danger w-100" data-bs-dismiss="dialog">Abort</button>
-							</div>
-						</dialog>
-						
-						<dialog id="randomizerDialog" class="dialog rounded-4 shadow" style="min-width: 80vw;">
-							<div class="dialog-header border-0">
-								<h1 class="dialog-title">Randomize</h1>
-								<button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
-							</div>
-							<div class="dialog-body pt-0 border-bottom">
-								<button type="button" class="btn-solid theme-success w-100" onclick="start_randomizer()">START RANDOMIZER</button>
-							</div>
-							<div class="dialog-footer flex-column border-0">
-								<button type="button" class="btn-solid theme-secondary w-100" data-bs-dismiss="dialog">Close</button>
-							</div>
-						</dialog>
-						
-						<!-- templates -->
-					</main>
-					<footer class="footer mt-auto py-3 bg-1">
-						<div class="container text-center">
-							<div class="fg-2">
-								<button class="btn-solid theme-primary btn-sm" data-bs-toggle="dialog" data-bs-target="#helpDialog"><i class="fas fa-question-circle"></i> How to use <i class="fas fa-question-circle"></i></button>
-								<button class="btn-solid theme-secondary btn-sm" data-bs-toggle="dialog" data-bs-target="#dataNoticeDialog"><i class="fas fa-info-circle"></i> View data notice <i class="fas fa-info-circle"></i></button>
-							</span>
-							<div class="fg-2 mt-2">
-								v0.0.3
-								- Developed by <a href="https://www.furaffinity.net/user/Leniovias" target="_blank">Leniovias</a>
-								- Idea by <a href="https://www.furaffinity.net/user/N1k0" target="_blank">N1k0</a>
-							</span>
+						<div>
+							Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.  
+							
+							Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi. Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat.  
+							
+							Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.  
+							
+							Nam liber tempor cum soluta nobis eleifend option congue nihil imperdiet doming id quod mazim placerat facer possim assum. Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat.  
+							
+							Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis.   
+							
 						</div>
-					</footer>
-				</body>
-			</html>						
+					</div>
+				</div>
+			</div>
+			<div class="container my-5 pb-10">
+				<div class="position-relative p-5 text-center fg-secondary bg-body border border-dashed rounded-5">
+					<h1 class="fg-emphasis-inverse">Keywords</h1>
+					<div class="mb-5">
+						TODO: Keyword Add menu, Summary etc...
+					</div>
+					<div id="folders">
+						<div id="nofolder" class="group not-sortable">
+							<h3>No folder</h3>
+							<div>
+								<p>Hello World.</p>
+							</div>
+						</div>
+						<div class="group">
+							<h3>Tmp Folder 1</h3>
+							<div>
+								<p>Hello World.</p>
+							</div>
+						</div>
+						<div class="group">
+							<h3>Tmp Folder 2</h3>
+							<div>
+								<p>Hello World.</p>
+							</div>
+						</div>
+						<div id="curses" class="group not-sortable">
+							<h3>Curses</h3>
+							<div>
+								<p>Hello World.</p>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-10">
+							<input type="text" id="addfolder" class="form-control" placeholder="Add new folder...">
+						</div>
+						<div class="col-2">
+							<button class="btn-solid theme-success w-100" onclick="addFolder()"><i class="fas fa-plus-circle"></i> Add Folder</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<!-- dialog elements -->
+		<dialog id="dataNoticeDialog" class="dialog rounded-4 shadow w-340px">
+			<div class="dialog-header border-0">
+				<h1 class="dialog-title">Data notice</h1>
+				<button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+			</div>
+			<div class="dialog-body pt-0 border-bottom">
+				<p>This tool works 100% within your own browser and uses your browser cache to save data. No cookies are used and no data is transferred to any server or online service.</p>
+				<p>That also means that you cannot transfer data between two different browsers or devices.</p>
+				<p>For safety reasons, the maximum storage size for this tool is limited to 3MB - however, this should be more than sufficient for most users.</p>
+				<p class="fst-italic">If you want to clear your user data, you can do so using the button below.</p>
+				<p><b>WARNING:</b> Clearing browser data will also clear the data saved on this site! Export your keywords and to do list if you want to keep them! (Keywords can then be imported again)</p>
+				<h5>Currently used data</h5>
+				<div id="dataUsage" class="progress" role="progressbar" aria-label="Data usage" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+					<div class="progress-bar" style="width: 10%">10%</div>
+				</div>
+			</div>
+			<div class="dialog-footer flex-column border-0">
+				<button type="button" class="btn-solid theme-danger w-100" onclick="clearData()">Clear data & reload</button>
+				<button type="button" class="btn-solid theme-secondary w-100" data-bs-dismiss="dialog">Close</button>
+			</div>
+		</dialog>
+		
+		<dialog id="helpDialog" class="dialog rounded-4 shadow w-340px">
+			<div class="dialog-header border-0">
+				<h1 class="dialog-title">How to use</h1>
+				<button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+			</div>
+			<div class="dialog-body pt-0 border-bottom">
+				INSERT DESCRIPTION HERE
+			</div>
+			<div class="dialog-footer flex-column border-0">
+				<button type="button" class="btn-solid theme-secondary w-100" data-bs-dismiss="dialog">Close</button>
+			</div>
+		</dialog>
+		
+		<dialog id="importDialog" class="dialog rounded-4 shadow w-340px">
+			<div class="dialog-header border-0">
+				<h1 class="dialog-title">Import Data</h1>
+				<button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+			</div>
+			<div class="dialog-body pt-0 border-bottom">
+				<p>If you have previously exported data from this tool, you can import it here!</p>
+				<h5>What to import?</h5>
+				<p><label for="import_settings"><input type="checkbox" /> Settings</label></p>
+				<p><label for="import_keywords"><input type="checkbox" /> Keywords</label></p>
+				<p><label for="import_todos"><input type="checkbox" /> To-Do List</label></p>
+				<h5>Select file</h5>
+				<p><input type="file" class="form-control" id="import_file" accept="application/json"></p>
+			</div>
+			<div class="dialog-footer flex-column border-0">
+				<button type="button" class="btn-solid theme-success w-100" onclick="importData()">Import data & reload</button>
+				<button type="button" class="btn-solid theme-danger w-100" data-bs-dismiss="dialog">Abort</button>
+			</div>
+		</dialog>
+		
+		<dialog id="randomizerDialog" class="dialog rounded-4 shadow" style="min-width: 80vw;">
+			<div class="dialog-header border-0">
+				<h1 class="dialog-title">Randomize</h1>
+				<button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+			</div>
+			<div class="dialog-body pt-0 border-bottom">
+				<button type="button" class="btn-solid theme-success w-100" onclick="start_randomizer()">START RANDOMIZER</button>
+			</div>
+			<div class="dialog-footer flex-column border-0">
+				<button type="button" class="btn-solid theme-secondary w-100" data-bs-dismiss="dialog">Close</button>
+			</div>
+		</dialog>
+		
+		<!-- templates -->
+	</main>
+	<footer class="footer mt-auto py-3 bg-1">
+		<div class="container text-center">
+			<div class="fg-2">
+				<button class="btn-solid theme-primary btn-sm" data-bs-toggle="dialog" data-bs-target="#helpDialog"><i class="fas fa-question-circle"></i> How to use <i class="fas fa-question-circle"></i></button>
+				<button class="btn-solid theme-secondary btn-sm" data-bs-toggle="dialog" data-bs-target="#dataNoticeDialog"><i class="fas fa-info-circle"></i> View data notice <i class="fas fa-info-circle"></i></button>
+			</span>
+			<div class="fg-2 mt-2">
+				v0.0.3
+				- Developed by <a href="https://www.furaffinity.net/user/Leniovias" target="_blank">Leniovias</a>
+				- Idea by <a href="https://www.furaffinity.net/user/N1k0" target="_blank">N1k0</a>
+			</span>
+		</div>
+	</footer>
+</body>
+</html>											
