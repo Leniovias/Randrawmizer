@@ -45,9 +45,14 @@ function byteLength(str) {
 	*/
 function loadBrowserData() {
 	const data = localStorage.getItem("randrawmizer");
-	if(data && data.settings) {
-		window._randrawmizer = JSON.parse();
+	if(data) {
+		const data_parsed = JSON.parse(data);
+		if(data_parsed.settings) {
+			window._randrawmizer = data_parsed;
+		}
 	}
+	
+	console.log(data);
 	
 	checkDataUsage();
 }
@@ -186,7 +191,7 @@ function toggleFolder(elem) {
 	const folder_elem = $(elem).closest('details')[0];
 	const folder_id = folder_elem.id.substring(2);
 	
-	window._randrawmizer.folders[folder_id].active = folder_elem.checked ? 1 : 0;
+	window._randrawmizer.folders[folder_id].active = (elem.checked ? 1 : 0);
 	
 	saveBrowserData();
 }
@@ -240,7 +245,11 @@ function removeFolder(elem) {
 		}
 		
 		// remove from data
-		window._randrawmizer.folders.splice(folder_id, 1);
+		window._randrawmizer.folders[folder_id] = null;
+		while (window._randrawmizer.folders.length > 0
+		  && window._randrawmizer.folders[window._randrawmizer.folders.length - 1] === null) {
+			window._randrawmizer.folders.pop();
+		}
 		
 		// remove itself
 		folder_elem.remove();
@@ -253,7 +262,7 @@ function initFolder(folder) {
 	const node = getTemplate("#folder-template");
 	node.querySelector("details").id = "f_"+folder.id;
 	node.querySelector("input.folder-name").value = folder.name;
-	node.querySelector("input.folder-name").checked = folder.active;
+	node.querySelector("input.folder-active").checked = folder.active;
 	
 	const folders = document.querySelector("#folders");
 	folders.insertBefore(node, folders.querySelector("details:last-child"));
