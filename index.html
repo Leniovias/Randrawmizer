@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="utf-8">
 		<title>RanDRAWmizer</title>
-		<link rel="stylesheet" href="assets/style.css?v=0.0.3">
+		<link rel="stylesheet" href="assets/style.css?v=0.0.4">
 		<link rel="icon" type="image/x-icon" href="images/icon.png">
 		<link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
 		<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
@@ -12,8 +12,8 @@
 		<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
 		<script src="https://cdn.jsdelivr.net/npm/jquery-ui@1.14.2/dist/jquery-ui.min.js"></script>
 		<!-- page scripts -->
-		<script src="assets/scripts/functions.js?v=0.0.3"></script>
-		<script src="assets/scripts/main.js?v=0.0.3"></script>
+		<script src="assets/scripts/functions.js?v=0.0.4"></script>
+		<script src="assets/scripts/main.js?v=0.0.4"></script>
 	</head>
 	<body class="d-flex flex-column h-100 loading">
 		<!-- Begin page content -->
@@ -175,31 +175,29 @@
 					<div class="mb-5">
 						TODO: Keyword Add menu, Summary etc...
 					</div>
-					<div id="folders">
-						<div id="nofolder" class="group not-sortable">
-							<h3>No folder</h3>
-							<div>
+					<div id="folders" class="accordion accordion-gap mb-5">
+						<details id="nofolder" class="accordion-item not-sortable">
+							<summary class="accordion-header">
+								No folder
+								<div class="folder-control">
+									<div class="entries">0</div>
+								</div>
+							</summary>
+							<div class="accordion-body">
 								<p>Hello World.</p>
 							</div>
-						</div>
-						<div class="group">
-							<h3>Tmp Folder 1</h3>
-							<div>
+						</details>
+						<details id="curses" class="accordion-item not-sortable">
+							<summary class="accordion-header">
+								Curses
+								<div class="folder-control">
+									<div class="entries">0</div>
+								</div>
+							</summary>
+							<div class="accordion-body">
 								<p>Hello World.</p>
 							</div>
-						</div>
-						<div class="group">
-							<h3>Tmp Folder 2</h3>
-							<div>
-								<p>Hello World.</p>
-							</div>
-						</div>
-						<div id="curses" class="group not-sortable">
-							<h3>Curses</h3>
-							<div>
-								<p>Hello World.</p>
-							</div>
-						</div>
+						</details>
 					</div>
 					<div class="row">
 						<div class="col-10">
@@ -283,6 +281,26 @@
 		</dialog>
 		
 		<!-- templates -->
+		<template id="folder-template">
+			<details class="accordion-item" id="">
+				<summary class="accordion-header">
+					<span class="draggable"></span>
+					<input type="text" num_entries="0" value="Placeholder" onchange="renameFolder(this)" class="form-control folder-name">
+					<div class="folder-control">
+						<div class="entries">0</div>
+						<div class="switch">
+							<input type="checkbox" value="" role="switch" switch aria-label="..." onchange="toggleFolder(this)">
+						</div>
+						<button class="btn-solid theme-danger btn-icon btn-xs" onclick="removeFolder(this)">
+							<i class="fas fa-times"></i>
+						</button>
+					</div>
+				</summary>
+				<div class="accordion-body">
+					<p>Hello World.</p>
+				</div>
+			</details>
+		</template>
 	</main>
 	<footer class="footer mt-auto py-3 bg-1">
 		<div class="container text-center">
@@ -291,7 +309,7 @@
 				<button class="btn-solid theme-secondary btn-sm" data-bs-toggle="dialog" data-bs-target="#dataNoticeDialog"><i class="fas fa-info-circle"></i> View data notice <i class="fas fa-info-circle"></i></button>
 			</span>
 			<div class="fg-2 mt-2">
-				v0.0.3
+				v0.0.4
 				- Developed by <a href="https://www.furaffinity.net/user/Leniovias" target="_blank">Leniovias</a>
 				- Idea by <a href="https://www.furaffinity.net/user/N1k0" target="_blank">N1k0</a>
 			</span>

@@ -7,6 +7,10 @@ main {
 	color: var(--bs-fg-1);
 }
 
+.hide {
+	display: none !important;
+}
+
 /* loading screen */
 body.loading:before {
 	content: 'Loading...';
@@ -211,6 +215,116 @@ body.loading:after {
 	background: #FF000077;
 	border-color: #FF0000FF;
 }
+
+/* folders and keywords */
+
+#folders > details.ui-sortable-helper {
+	left: inherit !important; /* fixes weird offset */
+}
+
+#folders > details > summary {
+	background-color: var(--bs-bg-1);
+	padding: 10px 10px 10px 35px;
+	position: relative;
+}
+
+#folders > details > summary:before {
+	display: inline-block;
+    width: 1.25em;
+    font-family: "Font Awesome 6 Free";
+    content: "\f054";
+	font-weight: 900;
+    transition: transform .35s ease;
+	vertical-align: middle;
+    text-align: center;
+	margin-right: 10px;
+}
+
+#folders > details[open] > summary:before {
+	transform: rotate(90deg);
+}
+
+#folders > details > summary span.draggable:before {
+    font-family: "Font Awesome 6 Free";
+    content: "\f58e";
+	font-weight: 900;
+    line-height: 1;
+	cursor: grab;
+	position: absolute;
+	left: 12px;
+	top: 10px;
+	bottom: 10px;
+	vertical-align: middle;
+	font-size: 24px;
+}
+
+#folders > #curses > summary {
+	background: #FF000033;
+	border-color: #FF0000FF;
+}
+
+#folders > #curses > div {
+	background: #FF000011;
+}
+
+#folders > details > summary > input.form-control {
+	border: none;
+	margin: -3px 110px -3px -3px;
+    padding: 3px;
+	min-height: 30px;
+}
+
+#folders > details > summary > input.form-control:not(:active):not(:focus):not(:hover) {
+	background: none;
+	box-shadow: none;
+}
+
+#folders > details > summary > div.folder-control {
+	position: absolute;
+	width: 110px;
+	right: 0;
+	top: auto;
+	bottom: auto;
+	line-height: 24px;
+	height: 24px;
+}
+
+#folders > details > summary > div.folder-control > .entries {
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	display: inline-block;
+	line-height: 24px;
+	font-size: 12px;
+}
+
+#folders > details > summary > div.folder-control > .entries:before {
+	content: '(';
+}
+
+#folders > details > summary > div.folder-control > .entries:after {
+	content: ')';
+}
+
+#folders > details > summary > div.folder-control > .switch {
+	position: absolute;
+	display: inline-block;
+	right: 40px;
+	top: auto;
+	bottom: auto;
+	
+}
+
+#folders > details > summary > div.folder-control > button {
+	position: absolute;
+	right: 7px;
+	top: auto;
+	bottom: auto;
+	border-radius: 200px;
+	font-size: 16px;
+}
+
 
 /* generator */
 .generator-container {

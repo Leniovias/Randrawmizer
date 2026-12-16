@@ -15,6 +15,11 @@ function toggleSidebar(elem, toggle_status = "") {
 	}
 }
 
+function getTemplate(id) {
+	const template = document.querySelector(id);
+	return document.importNode(template.content, true);
+}
+
 /**************************************************/
 /**************** DATA MANAGEMENT *****************/
 /**************************************************/
@@ -40,11 +45,8 @@ function byteLength(str) {
 	*/
 function loadBrowserData() {
 	const data = localStorage.getItem("randrawmizer");
-	if(data) {
+	if(data && data.settings) {
 		window._randrawmizer = JSON.parse();
-	}
-	else {
-		window._randrawmizer = {};
 	}
 	
 	checkDataUsage();
@@ -85,7 +87,7 @@ function checkDataUsage() {
 	const max = 3145728;
 	const usage = byteLength(JSON.stringify(window._randrawmizer));
 	let percent = 1.0 * usage / max;
-	let displaypercent = 20;//Math.min(percent, 1) * 100;
+	let displaypercent = Math.min(percent, 1) * 100;
 	
 	$('#dataUsage').attr('aria-valuenow', displaypercent);
 	$('#dataUsage .progress-bar').css('width', displaypercent+"%");
@@ -102,9 +104,17 @@ function checkDataUsage() {
 	Import data from file, then reload
 	*/
 function importData() {
+	verified = false;
 	// TODO
 	
-	window.location.reload();
+	
+	if(verified) {
+		saveBrowserData();
+		window.location.reload();
+	}
+	else {
+		// TODO show error
+	}
 }
 
 /**************************************************/
@@ -144,10 +154,122 @@ function initSettings() {
 }
 
 /**************************************************/
+/*************** FOLDER MANAGEMENT ****************/
+/**************************************************/
+
+function addFolder() {
+	const input_element = $("#addfolder");
+	
+	if(input_element.val().trim() === "") {
+		alert("FEHLERMELDUNG: ORDNERNAME LEER");
+		// TODO show error
+	}
+	else {
+		let folder = {
+			id: window._randrawmizer.settings.ids.folders++,
+			name: input_element.val(),
+			active: 0
+		}
+		
+		window._randrawmizer.folders[folder.id] = folder;
+		window._randrawmizer.folder_sort_order.push(folder.id);
+		input_element.val('');
+		
+		initFolder(folder);
+		
+		// Persist
+		saveBrowserData();
+	}
+}
+
+function toggleFolder(elem) {
+	const folder_elem = $(elem).closest('details')[0];
+	const folder_id = folder_elem.id.substring(2);
+	
+	window._randrawmizer.folders[folder_id].active = folder_elem.checked ? 1 : 0;
+	
+	saveBrowserData();
+}
+
+function renameFolder(elem) {
+	const folder_elem = $(elem).closest('details')[0];
+	const folder_id = folder_elem.id.substring(2);
+	
+	if(elem.value.trim() === "") {
+		alert("FEHLERMELDUNG: ORDNERNAME LEER");
+		// TODO show error
+		
+		elem.value = window._randrawmizer.folders[folder_id].name;
+	}
+	else {
+		window._randrawmizer.folders[folder_id].name = elem.value;
+		
+		saveBrowserData();
+	}
+}
+
+function sortFolder(folder_elem) {
+	const parent = folder_elem.parentNode;
+	const new_ix = Array.prototype.indexOf.call(parent.children, folder_elem) - 1;
+	const folder_id = parseInt(folder_elem.id.substring(2));
+	
+	// remove element from sort order
+	const old_ix = window._randrawmizer.folder_sort_order.indexOf(folder_id);
+	if (old_ix !== -1) {
+	  window._randrawmizer.folder_sort_order.splice(old_ix, 1);
+	}
+	
+	// reenter element to sort order
+	window._randrawmizer.folder_sort_order.splice(new_ix, 0, folder_id);
+	
+	saveBrowserData();
+}
+
+function removeFolder(elem) {
+	if(confirm("Do you really want to remove this folder? All keywords are going to be moved to the 'No folder' section!")) {
+		const folder_elem = $(elem).closest('details')[0];
+		const folder_id = parseInt(folder_elem.id.substring(2));
+		
+		// shift keywords
+		// TODO
+		
+		// remove element from sort order
+		const old_ix = window._randrawmizer.folder_sort_order.indexOf(folder_id);
+		if (old_ix !== -1) {
+		  window._randrawmizer.folder_sort_order.splice(old_ix, 1);
+		}
+		
+		// remove from data
+		window._randrawmizer.folders.splice(folder_id, 1);
+		
+		// remove itself
+		folder_elem.remove();
+		
+		saveBrowserData();
+	}
+}
+
+function initFolder(folder) {
+	const node = getTemplate("#folder-template");
+	node.querySelector("details").id = "f_"+folder.id;
+	node.querySelector("input.folder-name").value = folder.name;
+	node.querySelector("input.folder-name").checked = folder.active;
+	
+	const folders = document.querySelector("#folders");
+	folders.insertBefore(node, folders.querySelector("details:last-child"));
+}
+
+function recalculateFolderData() {
+	
+}
+
+/**************************************************/
 /*************** KEYWORD MANAGEMENT ***************/
 /**************************************************/
 
-
+function initKeyword() {
+	
+}
 
 /**************************************************/
 /******************* GENERATOR ********************/
