@@ -4,7 +4,7 @@
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 		<title>RanDRAWmizer</title>
-		<link rel="stylesheet" href="assets/style.css?v=0.0.7">
+		<link rel="stylesheet" href="assets/style.css?v=0.0.8">
 		<link rel="icon" type="image/x-icon" href="images/icon.png">
 		<link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
 		<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
@@ -14,10 +14,11 @@
 		<script src="https://cdn.jsdelivr.net/npm/jquery-ui@1.14.2/dist/jquery-ui.min.js"></script>
 		<script src="https://cdn.jsdelivr.net/npm/@rwap/jquery-ui-touch-punch@1.1.5/jquery.ui.touch-punch.min.js"></script>
 		<!-- page scripts -->
-		<script src="assets/scripts/functions.js?v=0.0.7"></script>
-		<script src="assets/scripts/main.js?v=0.0.7"></script>
+		<script src="assets/scripts/functions.js?v=0.0.8"></script>
+		<script src="assets/scripts/main.js?v=0.0.8"></script>
 	</head>
 	<body class="d-flex flex-column h-100 loading">
+		<div class="sidebar-blocker"></div>
 		<!-- Begin page content -->
 		<main class="d-flex flex-nowrap overflow-x-auto max-h-100 vh-100">
 			<!-- task list -->
@@ -146,7 +147,7 @@
 						<div id="generator-content-starter" class="d-flex flex-column justify-content-center align-items-center">
 							<h1 class="fg-emphasis-inverse">Ready to draw?</h1>
 							<button type="button" class="btn-solid theme-success w-50 mt-4" onclick="start_randomizer()">START RANDOMIZER</button>
-							<div class="row w-50 mt-4">
+							<div class="row md:col-6 mt-4">
 								<div class="col-6">
 									<button type="button" class="btn-solid theme-secondary w-100" onclick="toggleSidebar($('#todo-btn')[0])">Open To-Do List</button>
 								</div>
@@ -177,7 +178,7 @@
 						TODO: Keyword Add menu, Summary etc...
 					</div>
 					<div class="mb-5">
-						TODO: Select, Mass Action
+						TODO: Select, (Mass) Action
 					</div>
 					<div id="folders" class="accordion accordion-gap mb-5">
 						<details id="nofolder" class="accordion-item not-sortable">
@@ -408,7 +409,7 @@
 				<button class="btn-solid theme-secondary btn-sm" data-bs-toggle="dialog" data-bs-target="#dataNoticeDialog"><i class="fas fa-info-circle"></i> View data notice <i class="fas fa-info-circle"></i></button>
 			</span>
 			<div class="fg-2 mt-2">
-				v0.0.7
+				v0.0.8
 				- Developed by <a href="https://www.furaffinity.net/user/Leniovias" target="_blank">Leniovias</a>
 				- Idea by <a href="https://www.furaffinity.net/user/N1k0" target="_blank">N1k0</a>
 			</span>

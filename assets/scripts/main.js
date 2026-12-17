@@ -71,6 +71,11 @@ $(function() {
 	
 	// Initialize events
 	
+	// sidebar closer
+	$('.sidebar-blocker').on('click', function() {
+		closeSidebar();
+	})
+	
 	// Loaded, unlock buttons and clear loading message
 	$('body').removeClass('loading');
 	

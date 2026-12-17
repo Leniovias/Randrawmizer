@@ -3,6 +3,18 @@ body {
 	overflow: hidden;
 }
 
+body .sidebar-blocker {
+	content: '';
+    position: fixed;
+    inset: 0;
+    background: #000000BB;
+    z-index: 50;
+}
+
+body:not(.sidebar-open) .sidebar-blocker {
+	display: none;
+}
+
 main {
 	color: var(--bs-fg-1);
 }
@@ -69,7 +81,7 @@ body.loading:after {
 .sidebar {
 	position: absolute;
 	transition: transform ease-in-out 0.3s;
-	max-width: calc(100vw - 60px);
+	max-width: calc(100vw - 48px);
 	height: 100%;
 	z-index: 20;
 }
@@ -119,6 +131,10 @@ body.loading:after {
 
 .sidebar:not(.collapsed) .show-on-collapsed {
 	display: none;
+}
+
+.sidebar:not(.collapsed) {
+	z-index: 500;
 }
 
 .btn-toggle {

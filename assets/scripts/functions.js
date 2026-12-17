@@ -3,16 +3,24 @@
 /**************************************************/
 
 function toggleSidebar(elem, toggle_status = "") {
-	const sidebar = elem.parentElement;
+	const sidebar = $(elem.parentElement);
 	if(toggle_status == "on") {
-		sidebar.classList.add('collapsed');
+		$('body').addClass('sidebar-open');
+		sidebar.removeClass('collapsed');
 	}
 	else if (toggle_status == "off") {
-		sidebar.classList.remove('collapsed');
+		$('body').removeClass('sidebar-open');
+		sidebar.addClass('collapsed');
 	}
 	else {
-		sidebar.classList.toggle('collapsed');
+		$('body').toggleClass('sidebar-open');
+		sidebar.toggleClass('collapsed');
 	}
+}
+
+function closeSidebar() {
+	$('body').removeClass('sidebar-open');
+	$('nav.sidebar').addClass('collapsed');
 }
 
 function getTemplate(id) {
