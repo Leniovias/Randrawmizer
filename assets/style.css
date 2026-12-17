@@ -1,6 +1,6 @@
 /* general stuff */
 body {
-	overflow: hidden;
+	overflow-x: hidden;
 }
 
 body .sidebar-blocker {
