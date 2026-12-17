@@ -66,6 +66,8 @@ $(function() {
 		  sortFolder(ui.item[0]);
         }
       });
+
+	makeKeywordsSortable($(".accordion-item"));
 	
 	// Initialize events
 	

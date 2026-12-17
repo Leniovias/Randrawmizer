@@ -1,6 +1,6 @@
 /* general stuff */
 body {
-	overflow-x: hidden;
+	overflow: hidden;
 }
 
 main {
@@ -216,7 +216,16 @@ body.loading:after {
 	border-color: #FF0000FF;
 }
 
-/* folders and keywords */
+/* folders */
+
+#keyword-container {
+	overflow: hidden;
+}
+
+#folders > details {
+	opacity: 1;
+	transition: opacity linear 0.2s;
+}
 
 #folders > details.ui-sortable-helper {
 	left: inherit !important; /* fixes weird offset */
@@ -226,6 +235,7 @@ body.loading:after {
 	background-color: var(--bs-bg-1);
 	padding: 10px 10px 10px 35px;
 	position: relative;
+	border-radius: 11px;
 }
 
 #folders > details > summary:before {
@@ -256,15 +266,16 @@ body.loading:after {
 	bottom: 10px;
 	vertical-align: middle;
 	font-size: 24px;
+	touch-action: none;
+}
+
+#folders > #curses {
+	background: #FF000011;
 }
 
 #folders > #curses > summary {
 	background: #FF000033;
 	border-color: #FF0000FF;
-}
-
-#folders > #curses > div {
-	background: #FF000011;
 }
 
 #folders > details > summary > input.form-control {
@@ -313,7 +324,6 @@ body.loading:after {
 	right: 40px;
 	top: auto;
 	bottom: auto;
-	
 }
 
 #folders > details > summary > div.folder-control > button {
@@ -325,6 +335,153 @@ body.loading:after {
 	font-size: 16px;
 }
 
+#folders > details.inactive {
+	opacity: 0.5;
+}
+
+/* keywords */
+
+body.is-dragging-keyword #keyword-container {
+	pointer-events: none;
+}
+
+body.is-dragging-keyword #folders > details {
+	overflow: visible;
+}
+
+#folders > details.is-drop-target {
+	border: 4px solid var(--bs-primary-base);
+	margin: -3px;
+}
+
+#folders > details.is-drag-source {
+	position: relative;
+    z-index: 50;
+}
+
+#folders > details > div.accordion-body {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	padding: 14px 7px 0;
+}
+
+#folders > details > div.accordion-body:empty {
+	padding-bottom: 14px;
+}
+
+#folders > details > div.accordion-body:empty:before {
+	content: 'No keywords in this section yet!';
+	font-style: italic;
+	opacity: 0.7;
+	padding-left: 7px;
+}
+
+#folders > details > div.accordion-body .ui-sortable-placeholder {
+  display: none !important;
+}
+
+#folders > details > div.accordion-body > div.keyword {
+	width: calc(25% - 14px);
+	margin: 0 7px;
+	margin-bottom: 15px;
+	transition: opacity linear 0.2s;
+}
+
+#folders > details > div.accordion-body > div.keyword.ui-sortable-helper.is-drag-origin {
+  opacity: 1 !important;
+  border: 2px solid var(--bs-primary-base);
+  pointer-events: none;
+  z-index: 9999 !important;
+}
+
+#folders > details > div.accordion-body > div.keyword > div.card-header {
+	position: relative;
+}
+
+#folders > details > div.accordion-body > div.keyword > div.card-header span.draggable:before {
+    font-family: "Font Awesome 6 Free";
+    content: "\f58e";
+	font-weight: 900;
+    line-height: 1;
+	cursor: grab;
+	position: absolute;
+	left: 10px;
+	top: 10px;
+	bottom: 10px;
+	vertical-align: middle;
+	font-size: 20px;
+	touch-action: none;
+}
+
+#folders > details > div.accordion-body > div.keyword input.keyword-name {
+	border: none;
+	margin: -3px 70px -3px 16px;
+    width: auto;
+    padding: 3px;
+	min-height: 30px;
+}
+
+#folders > details > div.accordion-body > div.keyword input.keyword-name:not(:active):not(:focus):not(:hover) {
+	background: none;
+	box-shadow: none;
+}
+
+#folders > details > div.accordion-body > div.keyword div.keyword-control {
+	position: absolute;
+	width: 110px;
+	right: 0;
+	top: auto;
+	bottom: auto;
+	line-height: 24px;
+	height: 24px;
+}
+
+#folders > details > div.accordion-body > div.keyword div.keyword-control > .switch {
+	position: absolute;
+	display: inline-block;
+	right: 40px;
+	top: auto;
+	bottom: auto;
+}
+
+#folders > details > div.accordion-body > div.keyword div.keyword-control > button {
+	position: absolute;
+	right: 7px;
+	top: auto;
+	bottom: auto;
+	border-radius: 200px;
+	font-size: 16px;
+}
+
+#folders > details > div.accordion-body > div.keyword > div.card-body {
+	flex-direction: row;
+	flex-wrap: wrap;
+	padding: 10px;
+}
+
+#folders > details > div.accordion-body > div.keyword > div.card-body .tag {
+	border-width: 3px;
+	padding: 0px 2px;
+	border-style: solid;
+	width: calc(50% - 5px);
+	box-sizing: border-box;
+	margin: 0;
+}
+
+#folders > details > div.accordion-body > div.keyword > div.card-body .tag:not(.tag-active):hover {
+	cursor: pointer;
+}
+
+#folders > details > div.accordion-body > div.keyword > div.card-body .tag:not(.tag-active):not(:hover) {
+	padding: 2px 4px;
+	border-width: 1px;
+	filter: grayscale(0.8);
+}
+
+#folders > details:not(.inactive) > div.accordion-body > div.keyword.inactive {
+	opacity: 0.5;
+}
 
 /* generator */
 .generator-container {

@@ -28,21 +28,21 @@ function getTemplate(id) {
 	returns the byte length of an utf8 string
 	@var str String to determine size
 	@return Size in bytes
-	*/
+*/
 function byteLength(str) {
-  var s = str.length;
-  for (var i=str.length-1; i>=0; i--) {
-    var code = str.charCodeAt(i);
-    if (code > 0x7f && code <= 0x7ff) s++; // One byte
-    else if (code > 0x7ff && code <= 0xffff) s+=2; // Two bytes
-    if (code >= 0xDC00 && code <= 0xDFFF) i--; // trail surrogate
-  }
-  return s;
+	var s = str.length;
+	for (var i=str.length-1; i>=0; i--) {
+		var code = str.charCodeAt(i);
+		if (code > 0x7f && code <= 0x7ff) s++; // One byte
+		else if (code > 0x7ff && code <= 0xffff) s+=2; // Two bytes
+		if (code >= 0xDC00 && code <= 0xDFFF) i--; // trail surrogate
+	}
+	return s;
 }
 
 /**
 	Loads saved data from browser
-	*/
+*/
 function loadBrowserData() {
 	const data = localStorage.getItem("randrawmizer");
 	if(data) {
@@ -59,7 +59,7 @@ function loadBrowserData() {
 
 /**
 	Saves data to browser
-	*/
+*/
 function saveBrowserData() {
 	if(checkDataUsage()) {
 		localStorage.setItem("randrawmizer", JSON.stringify(window._randrawmizer));
@@ -71,14 +71,14 @@ function saveBrowserData() {
 
 /*
 	<div id="data-usage" class="progress" role="progressbar" aria-label="Data usage" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
-									<div class="progress-bar" style="width: 10%">10%</div>
-								</div>
-	*/
+	<div class="progress-bar" style="width: 10%">10%</div>
+	</div>
+*/
 
 /**
 	Saves data to browser
 	@var obj Data object
-	*/
+*/
 function clearData() {
 	localStorage.removeItem("randrawmizer");
 	window.location.reload();
@@ -87,7 +87,7 @@ function clearData() {
 /**
 	Check if data Usage is within limits and updates data progress bar
 	@return true if within limit, false if not.
-	*/
+*/
 function checkDataUsage() {
 	const max = 3145728;
 	const usage = byteLength(JSON.stringify(window._randrawmizer));
@@ -107,7 +107,7 @@ function checkDataUsage() {
 
 /**
 	Import data from file, then reload
-	*/
+*/
 function importData() {
 	verified = false;
 	// TODO
@@ -154,7 +154,7 @@ function initSettings() {
 		let elem = $('#'+key)[0];
 		
 		let type = elem.type;
-		 
+		
 	});
 }
 
@@ -192,6 +192,7 @@ function toggleFolder(elem) {
 	const folder_id = folder_elem.id.substring(2);
 	
 	window._randrawmizer.folders[folder_id].active = (elem.checked ? 1 : 0);
+	$(folder_elem).toggleClass('inactive', !elem.checked);
 	
 	saveBrowserData();
 }
@@ -221,7 +222,7 @@ function sortFolder(folder_elem) {
 	// remove element from sort order
 	const old_ix = window._randrawmizer.folder_sort_order.indexOf(folder_id);
 	if (old_ix !== -1) {
-	  window._randrawmizer.folder_sort_order.splice(old_ix, 1);
+		window._randrawmizer.folder_sort_order.splice(old_ix, 1);
 	}
 	
 	// reenter element to sort order
@@ -241,13 +242,13 @@ function removeFolder(elem) {
 		// remove element from sort order
 		const old_ix = window._randrawmizer.folder_sort_order.indexOf(folder_id);
 		if (old_ix !== -1) {
-		  window._randrawmizer.folder_sort_order.splice(old_ix, 1);
+			window._randrawmizer.folder_sort_order.splice(old_ix, 1);
 		}
 		
 		// remove from data
 		window._randrawmizer.folders[folder_id] = null;
 		while (window._randrawmizer.folders.length > 0
-		  && window._randrawmizer.folders[window._randrawmizer.folders.length - 1] === null) {
+			&& window._randrawmizer.folders[window._randrawmizer.folders.length - 1] === null) {
 			window._randrawmizer.folders.pop();
 		}
 		
@@ -264,12 +265,52 @@ function initFolder(folder) {
 	node.querySelector("input.folder-name").value = folder.name;
 	node.querySelector("input.folder-active").checked = folder.active;
 	
+	if(!folder.active) {
+		node.querySelector("details").classList.add("inactive");
+	}
+	
 	const folders = document.querySelector("#folders");
 	folders.insertBefore(node, folders.querySelector("details:last-child"));
 }
 
 function recalculateFolderData() {
 	
+}
+
+function makeKeywordsSortable(folders) {
+	folders.sortable({
+		connectWith: ".accordion-item",
+		items: "> .accordion-body > .keyword",
+		handle: ".draggable",
+		scroll: false,
+		start: function (event, ui) {
+			$("body").addClass("is-dragging-keyword");
+			ui.item.closest("details.accordion-item").addClass("is-drag-source");
+			ui.item.addClass("is-drag-origin");
+		},
+		over: function (event, ui) {
+			$(this).closest("details.accordion-item").addClass("is-drop-target");
+		},
+		out: function (event, ui) {
+			$(this).closest("details.accordion-item").removeClass("is-drop-target");
+		},
+		update: function (event, ui) {
+			if (!ui.sender) {
+				$(this).sortable("cancel");
+			}
+		},
+		receive: function (event, ui) {
+			if (ui.sender && ui.sender[0] !== this) {
+				$("> .accordion-body", this).append(ui.item);
+				$(this).prop("open", 1);
+			}
+		},
+		stop: function (event, ui) {
+			$("body").removeClass("is-dragging-keyword");
+			$("details.accordion-item").removeClass("is-drag-source is-drop-target");
+			ui.item.removeClass("is-drag-origin");
+		}
+	});
 }
 
 /**************************************************/
