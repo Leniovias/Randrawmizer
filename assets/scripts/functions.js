@@ -281,12 +281,43 @@ function makeKeywordsSortable(folders) {
 	folders.sortable({
 		connectWith: ".accordion-item",
 		items: "> .accordion-body > .keyword",
-		handle: ".draggable",
-		scroll: false,
+		handle: ".draggable",tolerance: "pointer",
+		helper: "clone",
+		appendTo: "#keyword-container",
 		start: function (event, ui) {
+			// remember source
+			const $sourceDetails = ui.item.closest("details.accordion-item");
+			const rect = ui.item[0].getBoundingClientRect();
+			const fallbackWidth = Math.min(window.innerWidth - 32, 320);
+			const width = rect.width > 10 ? rect.width : fallbackWidth;
+			const height = rect.height > 10 ? rect.height : ui.item.outerHeight() || 60;
+			
+			ui.item.data("sourceDetails", $sourceDetails);
+			
 			$("body").addClass("is-dragging-keyword");
 			ui.item.closest("details.accordion-item").addClass("is-drag-source");
 			ui.item.addClass("is-drag-origin");
+			
+			// Set layout of helper
+			ui.helper
+			.addClass("keyword-drag-helper")
+			.css({
+				width: width + "px",
+				minWidth: width + "px",
+				maxWidth: width + "px",
+				height: height + "px",
+				boxSizing: "border-box",
+				flex: "none",
+				margin: 0
+			});
+			
+			// close tabs
+		    $("details.accordion-item").prop("open", 0);
+			
+			requestAnimationFrame(function () {
+				$(".accordion-item").sortable("refresh");
+				$(".accordion-item").sortable("refreshPositions");
+			});
 		},
 		over: function (event, ui) {
 			$(this).closest("details.accordion-item").addClass("is-drop-target");
@@ -306,6 +337,19 @@ function makeKeywordsSortable(folders) {
 			}
 		},
 		stop: function (event, ui) {
+			// Reopen tab if not same
+			const $sourceDetails = ui.item.data("sourceDetails");
+			const $currentDetails = ui.item.closest("details.accordion-item");
+			
+			if ($currentDetails.length) {
+				$currentDetails.prop("open", true);
+				} else if ($sourceDetails && $sourceDetails.length) {
+				$sourceDetails.prop("open", true);
+			}
+			
+			ui.item.removeData("sourceDetails");
+			
+			// post process
 			$("body").removeClass("is-dragging-keyword");
 			$("details.accordion-item").removeClass("is-drag-source is-drop-target");
 			ui.item.removeClass("is-drag-origin");

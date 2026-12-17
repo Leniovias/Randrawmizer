@@ -69,7 +69,7 @@ body.loading:after {
 .sidebar {
 	position: absolute;
 	transition: transform ease-in-out 0.3s;
-	max-width: calc(100vh - 48px);
+	max-width: calc(100vw - 60px);
 	height: 100%;
 	z-index: 20;
 }
@@ -343,6 +343,7 @@ body.loading:after {
 
 body.is-dragging-keyword #keyword-container {
 	pointer-events: none;
+	width: 100%;
 }
 
 body.is-dragging-keyword #folders > details {
@@ -381,25 +382,25 @@ body.is-dragging-keyword #folders > details {
   display: none !important;
 }
 
-#folders > details > div.accordion-body > div.keyword {
+#keyword-container div.keyword {
 	width: calc(25% - 14px);
 	margin: 0 7px;
 	margin-bottom: 15px;
 	transition: opacity linear 0.2s;
 }
 
-#folders > details > div.accordion-body > div.keyword.ui-sortable-helper.is-drag-origin {
+#keyword-container div.keyword.ui-sortable-helper.is-drag-origin {
   opacity: 1 !important;
   border: 2px solid var(--bs-primary-base);
   pointer-events: none;
   z-index: 9999 !important;
 }
 
-#folders > details > div.accordion-body > div.keyword > div.card-header {
+#keyword-container div.keyword > div.card-header {
 	position: relative;
 }
 
-#folders > details > div.accordion-body > div.keyword > div.card-header span.draggable:before {
+#keyword-container div.keyword > div.card-header span.draggable:before {
     font-family: "Font Awesome 6 Free";
     content: "\f58e";
 	font-weight: 900;
@@ -414,7 +415,7 @@ body.is-dragging-keyword #folders > details {
 	touch-action: none;
 }
 
-#folders > details > div.accordion-body > div.keyword input.keyword-name {
+#keyword-container div.keyword input.keyword-name {
 	border: none;
 	margin: -3px 70px -3px 16px;
     width: auto;
@@ -422,12 +423,12 @@ body.is-dragging-keyword #folders > details {
 	min-height: 30px;
 }
 
-#folders > details > div.accordion-body > div.keyword input.keyword-name:not(:active):not(:focus):not(:hover) {
+#keyword-container div.keyword input.keyword-name:not(:active):not(:focus):not(:hover) {
 	background: none;
 	box-shadow: none;
 }
 
-#folders > details > div.accordion-body > div.keyword div.keyword-control {
+#keyword-container div.keyword div.keyword-control {
 	position: absolute;
 	width: 110px;
 	right: 0;
@@ -437,7 +438,7 @@ body.is-dragging-keyword #folders > details {
 	height: 24px;
 }
 
-#folders > details > div.accordion-body > div.keyword div.keyword-control > .switch {
+#keyword-container div.keyword div.keyword-control > .switch {
 	position: absolute;
 	display: inline-block;
 	right: 40px;
@@ -445,7 +446,7 @@ body.is-dragging-keyword #folders > details {
 	bottom: auto;
 }
 
-#folders > details > div.accordion-body > div.keyword div.keyword-control > button {
+#keyword-container div.keyword div.keyword-control > button {
 	position: absolute;
 	right: 7px;
 	top: auto;
@@ -454,13 +455,13 @@ body.is-dragging-keyword #folders > details {
 	font-size: 16px;
 }
 
-#folders > details > div.accordion-body > div.keyword > div.card-body {
+#keyword-container div.keyword > div.card-body {
 	flex-direction: row;
 	flex-wrap: wrap;
 	padding: 10px;
 }
 
-#folders > details > div.accordion-body > div.keyword > div.card-body .tag {
+#keyword-container div.keyword > div.card-body .tag {
 	border-width: 3px;
 	padding: 0px 2px;
 	border-style: solid;
@@ -469,11 +470,11 @@ body.is-dragging-keyword #folders > details {
 	margin: 0;
 }
 
-#folders > details > div.accordion-body > div.keyword > div.card-body .tag:not(.tag-active):hover {
+#keyword-container div.keyword > div.card-body .tag:not(.tag-active):hover {
 	cursor: pointer;
 }
 
-#folders > details > div.accordion-body > div.keyword > div.card-body .tag:not(.tag-active):not(:hover) {
+#keyword-container div.keyword > div.card-body .tag:not(.tag-active):not(:hover) {
 	padding: 2px 4px;
 	border-width: 1px;
 	filter: grayscale(0.8);
@@ -501,4 +502,19 @@ body.is-dragging-keyword #folders > details {
 /* keywords */
 .ui-accordion-content {
 	margin-bottom: 5px;
+}
+
+/* DEVICE ADJUSTMENTS */
+@media(max-width: 1279px) {
+	/* Medium */
+	#keyword-container div.keyword {
+		width: calc(50% - 14px);
+	}
+}
+
+@media(max-width: 767px) {
+	/* Small */
+	#keyword-container div.keyword {
+		width: calc(100% - 14px);
+	}
 }
