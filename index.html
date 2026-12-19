@@ -4,7 +4,7 @@
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 		<title>RanDRAWmizer</title>
-		<link rel="stylesheet" href="assets/style.css?v=0.0.10">
+		<link rel="stylesheet" href="assets/style.css?v=0.0.11">
 		<link rel="icon" type="image/x-icon" href="images/icon.png">
 		<link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
 		<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
@@ -14,8 +14,8 @@
 		<script src="https://cdn.jsdelivr.net/npm/jquery-ui@1.14.2/dist/jquery-ui.min.js"></script>
 		<script src="https://cdn.jsdelivr.net/npm/@rwap/jquery-ui-touch-punch@1.1.5/jquery.ui.touch-punch.min.js"></script>
 		<!-- page scripts -->
-		<script src="assets/scripts/functions.js?v=0.0.10"></script>
-		<script src="assets/scripts/main.js?v=0.0.10"></script>
+		<script src="assets/scripts/functions.js?v=0.0.11"></script>
+		<script src="assets/scripts/main.js?v=0.0.11"></script>
 	</head>
 	<body class="d-flex flex-column h-100 loading">
 		<div class="sidebar-blocker"></div>
@@ -175,13 +175,13 @@
 				<div class="position-relative p-5 text-center fg-secondary bg-body border border-dashed rounded-5">
 					<h1 class="fg-emphasis-inverse">Keywords</h1>
 					<div class="mb-5">
-						TODO: Move Keyword, Folder Delete Keyword Management
-						<br>
 						TODO: Keyword category switch
 						<br>
 						TODO: Select, (Mass) Action
 						<br>
 						TODO: Search
+						<br>
+						TODO: Undo delete
 					</div>
 					<div class="row mb-5" id="keyword-toolbar">
 						<div class="xl:col-2 mode-toggle-container mb-2">
@@ -196,16 +196,32 @@
 							<div class="row">
 								<div class="col">
 									<select class="form-control" id="keyword-category-field" onchange="categoryFieldOnChange(this)">
-										<option value="0" selected>* Select category...</option>
-										<option class="tag-select-1 tag-1" value="1">Category 1 <span id="cat-1-total">(0)</span></option>
-										<option class="tag-select-2 tag-2" value="2">Category 2 <span id="cat-2-total">(0)</span></option>
-										<option class="tag-select-3 tag-3" value="3">Category 3 <span id="cat-3-total">(0)</span></option>
-										<option class="tag-select-c tag-c" value="-1">Curse <span id="cat-c-total">(0)</span></option>
+										<option class="show-mode-select fst-italic" value="-2">
+											Category unchanged
+										</option>
+										<option class="show-mode-edit" value="0" selected>
+											* Select category...
+										</option>
+										<option class="tag-select-1 tag-1" value="1">
+											Category 1
+											<span id="cat-1-total">(0)</span>
+										</option>
+										<option class="tag-select-2 tag-2" value="2">
+											Category 2
+											<span id="cat-2-total">(0)</span>
+										</option>
+										<option class="tag-select-3 tag-3" value="3">
+											Category 3 <span id="cat-3-total">(0)</span>
+										</option>
+										<option class="tag-select-c tag-c" value="-1">
+											Curse <span id="cat-c-total">(0)</span>
+										</option>
 									</select>
 								</div>
 								<div class="col">
 									<select class="form-control" id="keyword-folder-field">
-										<option value="0">No folder selected</option>
+										<option class="show-mode-select fst-italic" value="-2">Folder unchanged</option>
+										<option value="0" selected>No folder</option>
 									</select>
 								</div>
 							</div>
@@ -372,7 +388,7 @@
 				<button class="btn-solid theme-secondary btn-sm" data-bs-toggle="dialog" data-bs-target="#dataNoticeDialog"><i class="fas fa-info-circle"></i> View data notice <i class="fas fa-info-circle"></i></button>
 			</span>
 			<div class="fg-2 mt-2">
-				v0.0.10
+				v0.0.11
 				- Developed by <a href="https://www.furaffinity.net/user/Leniovias" target="_blank">Leniovias</a>
 				- Idea by <a href="https://www.furaffinity.net/user/N1k0" target="_blank">N1k0</a>
 			</span>

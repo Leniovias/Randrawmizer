@@ -425,7 +425,7 @@ body.is-dragging-keyword #folders > details {
 	position: relative;
 }
 
-#keyword-container div.keyword > div.card-header span.draggable:before {
+#keyword-container details:not(#curses) div.keyword > div.card-header span.draggable:before {
     font-family: "Font Awesome 6 Free";
     content: "\f58e";
 	font-weight: 900;

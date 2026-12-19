@@ -85,7 +85,7 @@ $(function() {
         }
       });
 
-	makeKeywordsSortable($(".accordion-item"));
+	makeKeywordsSortable($(".accordion-item:not(#curses)"));
 	
 	// Initialize events
 	

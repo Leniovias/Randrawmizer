@@ -32,8 +32,15 @@ function changeMode(switch_to) {
 	if(switch_to !== mode) {
 		$('#keyword-container').attr('mode', switch_to);
 		
+		// Reset selects
+		$('#keyword-category-field, #keyword-folder-field').val(switch_to == "edit" ? 0 : -2);
+		$('#keyword-category-field').removeClass('tag-1 tag-2 tag-3 tag-c');
+		
 		// Mode specific settings
 		if(switch_to == "edit") {
+		
+		}
+		else if(switch_to == "select"){
 		
 		}
 		
@@ -47,7 +54,8 @@ function categoryFieldOnChange(elem) {
 	$(elem).toggleClass('tag-1', elem.value === "1")
 		   .toggleClass('tag-2', elem.value === "2")
 		   .toggleClass('tag-3', elem.value === "3")
-		   .toggleClass('tag-c', elem.value === "-1");
+		   .toggleClass('tag-c', elem.value === "-1")
+		   .toggleClass('fst-italic', elem.value === "-2");
 }
 
 /**************************************************/
@@ -90,8 +98,6 @@ function loadBrowserData() {
 			}
 		}
 	}
-	
-	console.log(data);
 	
 	checkDataUsage();
 }
@@ -279,13 +285,22 @@ function addFolder() {
 	}
 }
 
-function removeFolder(elem) {
-	if(confirm("Do you really want to remove this folder? All keywords are going to be moved to the 'No folder' section!")) {
+function removeFolder(elem, skip_confirm = false, skip_save = false) {
+	if(skip_confirm || confirm("Do you really want to remove this folder? All keywords are going to be moved to the 'No folder' section!")) {
 		const folder_elem = $(elem).closest('details')[0];
 		const folder_id = parseInt(folder_elem.id.substring(2));
 		
 		// shift keywords
-		// TODO
+		const keyword_elems = $(".keyword", $(folder_elem)).get();
+		if(keyword_elems.length > 0) {
+			keyword_elems.forEach((keyword_elem) => {
+				$('#nofolder .accordion-body')[0].append(keyword_elem);
+				moveKeyword(keyword_elem);
+				
+			});
+			organizeFolder($('#nofolder'));
+		}
+		
 		
 		// remove element from sort order
 		const old_ix = window._randrawmizer.folder_sort_order.indexOf(folder_id);
@@ -302,7 +317,9 @@ function removeFolder(elem) {
 		// remove itself
 		folder_elem.remove();
 		
-		saveBrowserData();
+		if(!skip_save) {
+			saveBrowserData();
+		}
 	}
 }
 
@@ -376,89 +393,6 @@ function organizeFolder($folder_elem, open_folder = false) {
 	if(open_folder) {
 		$folder_elem.prop("open", 1);
 	}
-}
-
-function makeKeywordsSortable(folders) {
-	// TODO after adding new element the whole drag position shifts?
-	folders.sortable({
-		connectWith: ".accordion-item",
-		cursorAt: { top: 20, left: 12 },
-		items: "> .accordion-body > .keyword",
-		handle: ".draggable",tolerance: "pointer",
-		helper: "clone",
-		appendTo: "#keyword-container",
-		start: function (event, ui) {
-			// remember source
-			const $sourceDetails = ui.item.closest("details.accordion-item");
-			const rect = ui.item[0].getBoundingClientRect();
-			const fallbackWidth = Math.min(window.innerWidth - 32, 320);
-			const width = rect.width > 10 ? rect.width : fallbackWidth;
-			const height = rect.height > 10 ? rect.height : ui.item.outerHeight() || 60;
-			
-			ui.item.data("sourceDetails", $sourceDetails);
-			
-			$("body").addClass("is-dragging-keyword");
-			ui.item.closest("details.accordion-item").addClass("is-drag-source");
-			ui.item.addClass("is-drag-origin");
-			
-			// Set layout of helper
-			ui.helper
-			.addClass("keyword-drag-helper")
-			.css({
-				width: width + "px",
-				minWidth: width + "px",
-				maxWidth: width + "px",
-				height: height + "px",
-				boxSizing: "border-box",
-				flex: "none",
-				margin: 0
-			});
-			
-			// close tabs
-		    $("details.accordion-item").prop("open", 0);
-			
-			requestAnimationFrame(function () {
-				$(".accordion-item").sortable("refresh");
-				$(".accordion-item").sortable("refreshPositions");
-			});
-		},
-		over: function (event, ui) {
-			$(this).closest("details.accordion-item").addClass("is-drop-target");
-		},
-		out: function (event, ui) {
-			$(this).closest("details.accordion-item").removeClass("is-drop-target");
-		},
-		update: function (event, ui) {
-			if (!ui.sender) {
-				$(this).sortable("cancel");
-			}
-		},
-		receive: function (event, ui) {
-			if (ui.sender && ui.sender[0] !== this) {
-				$("> .accordion-body", this).append(ui.item);
-				$(this).prop("open", 1);
-				// TODO sort keywords alphabetically when entering?
-			}
-		},
-		stop: function (event, ui) {
-			// Reopen tab if not same
-			const $sourceDetails = ui.item.data("sourceDetails");
-			const $currentDetails = ui.item.closest("details.accordion-item");
-			
-			if ($currentDetails.length) {
-				$currentDetails.prop("open", true);
-				} else if ($sourceDetails && $sourceDetails.length) {
-				$sourceDetails.prop("open", true);
-			}
-			
-			ui.item.removeData("sourceDetails");
-			
-			// post process
-			$("body").removeClass("is-dragging-keyword");
-			$("details.accordion-item").removeClass("is-drag-source is-drop-target");
-			ui.item.removeClass("is-drag-origin");
-		}
-	});
 }
 
 /**************************************************/
@@ -538,12 +472,46 @@ function addKeyword() {
 	}
 }
 
-function removeKeyword() {
-	
+function removeKeyword(elem, skip_confirm = false, skip_save = false) {
+	if(skip_confirm || confirm("Do you really want to remove this keyword?")) {
+		const keyword_elem = $(elem).closest('.keyword')[0];
+		const keyword_id = parseInt(keyword_elem.id.substring(2));
+		const keyword = window._randrawmizer.keywords.get(keyword_id);
+		
+		let folder = getKeywordFolderId(keyword.category, keyword.folder);
+		
+		// remove from data
+		removeKeywordFromFolder(keyword_id, keyword.category, keyword.folder);
+		window._randrawmizer.keywords.delete(keyword_id);
+		
+		// remove itself
+		keyword_elem.remove();
+		
+		if(!skip_save) {
+			organizeFolder($(folder));
+		
+			saveBrowserData();
+		}
+		
+		// Return folder ID for potential further processing
+		return folder;
+	}
 }
 
-function moveKeyword() {
+function moveKeyword(keyword_elem) {
+	const new_folder = $(keyword_elem).closest('details.accordion-item')[0];
+	const new_folder_id = (new_folder.id === "nofolder" ? 0 : parseInt(new_folder.id.substring(2)));
+	const keyword_id = parseInt(keyword_elem.id.substring(2));
+	const keyword = window._randrawmizer.keywords.get(keyword_id);
 	
+	// Move folder assignment
+	removeKeywordFromFolder(keyword_id, keyword.category, keyword.folder);
+	addKeywordToFolder(keyword_id, keyword.category, new_folder_id);
+	
+	// update element
+	window._randrawmizer.keywords.get(keyword_id).folder = new_folder_id;
+	
+	saveBrowserData();
 }
 
 function renameKeyword(elem) {
@@ -564,8 +532,14 @@ function renameKeyword(elem) {
 	}
 }
 
-function toggleKeyword() {
+function toggleKeyword(elem) {
+	const keyword_elem = $(elem).closest('.keyword')[0];
+	const keyword_id = parseInt(keyword_elem.id.substring(2));
 	
+	window._randrawmizer.keywords.get(keyword_id).active = (elem.checked ? 1 : 0);
+	$(keyword_elem).toggleClass('inactive', !elem.checked);
+	
+	saveBrowserData();
 }
 
 function recountCategories() {
@@ -615,6 +589,93 @@ function removeKeywordFromFolder(keyword_id, category_id, folder_id) {
 	else {
 		window._randrawmizer.folders.get(folder_id).keywords.delete(keyword_id);
 	}
+}
+
+function makeKeywordsSortable(folders) {
+	// TODO after adding new element the whole drag position shifts?
+	folders.sortable({
+		connectWith: ".accordion-item",
+		cursorAt: { top: 20, left: 12 },
+		items: "> .accordion-body > .keyword",
+		handle: ".draggable",tolerance: "pointer",
+		helper: "clone",
+		appendTo: "#keyword-container",
+		start: function (event, ui) {
+			// remember source
+			const $sourceDetails = ui.item.closest("details.accordion-item");
+			const rect = ui.item[0].getBoundingClientRect();
+			const fallbackWidth = Math.min(window.innerWidth - 32, 320);
+			const width = rect.width > 10 ? rect.width : fallbackWidth;
+			const height = rect.height > 10 ? rect.height : ui.item.outerHeight() || 60;
+			
+			ui.item.data("sourceDetails", $sourceDetails);
+			
+			$("body").addClass("is-dragging-keyword");
+			ui.item.closest("details.accordion-item").addClass("is-drag-source");
+			ui.item.addClass("is-drag-origin");
+			
+			// Set layout of helper
+			ui.helper
+			.addClass("keyword-drag-helper")
+			.css({
+				width: width + "px",
+				minWidth: width + "px",
+				maxWidth: width + "px",
+				height: height + "px",
+				boxSizing: "border-box",
+				flex: "none",
+				margin: 0
+			});
+			
+			// close tabs
+		    $("details.accordion-item").prop("open", 0);
+			
+			requestAnimationFrame(function () {
+				$(".accordion-item:not(#curses)").sortable("refresh");
+				$(".accordion-item:not(#curses)").sortable("refreshPositions");
+			});
+		},
+		over: function (event, ui) {
+			$(this).closest("details.accordion-item").addClass("is-drop-target");
+		},
+		out: function (event, ui) {
+			$(this).closest("details.accordion-item").removeClass("is-drop-target");
+		},
+		update: function (event, ui) {
+			if (!ui.sender) {
+				$(this).sortable("cancel");
+			}
+		},
+		receive: function (event, ui) {
+			if (ui.sender && ui.sender[0] !== this) {
+				$("> .accordion-body", this).append(ui.item);
+				
+				organizeFolder($(this), true);
+			}
+		},
+		stop: function (event, ui) {
+			// Reopen tab if not same
+			const $sourceDetails = ui.item.data("sourceDetails");
+			const $currentDetails = ui.item.closest("details.accordion-item");
+			
+			if ($currentDetails.length) {
+				$currentDetails.prop("open", true);
+				} else if ($sourceDetails && $sourceDetails.length) {
+				$sourceDetails.prop("open", true);
+			}
+			
+			ui.item.removeData("sourceDetails");
+			
+			// post process
+			$("body").removeClass("is-dragging-keyword");
+			$("details.accordion-item").removeClass("is-drag-source is-drop-target");
+			ui.item.removeClass("is-drag-origin");
+			
+			moveKeyword(ui.item[0]);
+			
+			organizeFolder($sourceDetails);
+		}
+	});
 }
 
 /**************************************************/
