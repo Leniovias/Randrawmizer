@@ -4,7 +4,7 @@
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 		<title>RanDRAWmizer</title>
-		<link rel="stylesheet" href="assets/style.css?v=0.0.9">
+		<link rel="stylesheet" href="assets/style.css?v=0.0.10">
 		<link rel="icon" type="image/x-icon" href="images/icon.png">
 		<link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
 		<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
@@ -14,8 +14,8 @@
 		<script src="https://cdn.jsdelivr.net/npm/jquery-ui@1.14.2/dist/jquery-ui.min.js"></script>
 		<script src="https://cdn.jsdelivr.net/npm/@rwap/jquery-ui-touch-punch@1.1.5/jquery.ui.touch-punch.min.js"></script>
 		<!-- page scripts -->
-		<script src="assets/scripts/functions.js?v=0.0.9"></script>
-		<script src="assets/scripts/main.js?v=0.0.9"></script>
+		<script src="assets/scripts/functions.js?v=0.0.10"></script>
+		<script src="assets/scripts/main.js?v=0.0.10"></script>
 	</head>
 	<body class="d-flex flex-column h-100 loading">
 		<div class="sidebar-blocker"></div>
@@ -171,14 +171,58 @@
 					</div>
 				</div>
 			</div>
-			<div class="container my-5 pb-10" id="keyword-container">
+			<div class="container my-5 pb-10" id="keyword-container" mode="edit">
 				<div class="position-relative p-5 text-center fg-secondary bg-body border border-dashed rounded-5">
 					<h1 class="fg-emphasis-inverse">Keywords</h1>
 					<div class="mb-5">
-						TODO: Keyword Add menu, Summary etc...
-					</div>
-					<div class="mb-5">
+						TODO: Move Keyword, Folder Delete Keyword Management
+						<br>
+						TODO: Keyword category switch
+						<br>
 						TODO: Select, (Mass) Action
+						<br>
+						TODO: Search
+					</div>
+					<div class="row mb-5" id="keyword-toolbar">
+						<div class="xl:col-2 mode-toggle-container mb-2">
+							<button id="keyword-edit-mode-btn" class="btn-solid theme-success" onclick="changeMode('edit')">Edit</button>
+							<button id="keyword-select-mode-btn" class="btn-solid theme-primary" onclick="changeMode('select')">Select</button>
+						</div>
+						<div class="xl:col-3 mb-2">
+							<input type="text" id="keyword-name-field" class="form-control show-mode-edit" placeholder="Add new Keyword(s)..." data-bs-html="true" data-bs-toggle="tooltip" data-bs-title="You can add multiple keywords by separating them with a <b>;</b> semicolon!">
+							<span id="keyword-select-info" class="show-mode-select"><span id="keyword-select-count">0</span> keyword(s) selected</span>
+						</div>
+						<div class="lg:col-9 xl:col-5 mb-2">
+							<div class="row">
+								<div class="col">
+									<select class="form-control" id="keyword-category-field" onchange="categoryFieldOnChange(this)">
+										<option value="0" selected>* Select category...</option>
+										<option class="tag-select-1 tag-1" value="1">Category 1 <span id="cat-1-total">(0)</span></option>
+										<option class="tag-select-2 tag-2" value="2">Category 2 <span id="cat-2-total">(0)</span></option>
+										<option class="tag-select-3 tag-3" value="3">Category 3 <span id="cat-3-total">(0)</span></option>
+										<option class="tag-select-c tag-c" value="-1">Curse <span id="cat-c-total">(0)</span></option>
+									</select>
+								</div>
+								<div class="col">
+									<select class="form-control" id="keyword-folder-field">
+										<option value="0">No folder selected</option>
+									</select>
+								</div>
+							</div>
+						</div>
+						<div class="lg:col-3 xl:col-2 mb-2">
+							<button type="button" class="btn-solid theme-success text-nowrap show-mode-edit w-100" onclick="addKeyword()">
+								<i class="fas fa-plus-circle"></i> Add Keyword(s)
+							</button>
+							<div class="row show-mode-select select-mode-controls">
+								<button type="button" class="btn-solid theme-warning text-nowrap" onclick="editSelectedKeywords()">
+									<i class="fas fa-pencil"></i> Edit
+								</button>
+								<button type="button" class="btn-solid theme-danger text-nowrap" onclick="removeSelectedKeywords()">
+									<i class="fas fa-trash"></i> Delete
+								</button>
+							</div>
+						</div>
 					</div>
 					<div id="folders" class="accordion accordion-gap mb-5">
 						<details id="nofolder" class="accordion-item not-sortable">
@@ -188,110 +232,7 @@
 									<div class="entries">0</div>
 								</div>
 							</summary>
-							<div class="accordion-body">
-								<div class="keyword card col-3 inactive" id="k_1">
-									<div class="card-header">									
-										<span class="draggable"></span>
-										<input type="text" value="Placeholder" onchange="renameKeyword(this)" class="form-control keyword-name">
-										<div class="keyword-control">
-											<div class="switch">
-												<input type="checkbox" class="folder-active" value="" role="switch" switch aria-label="..." onchange="toggleKeyword(this)">
-											</div>
-											<button class="btn-solid theme-danger btn-icon btn-xs" onclick="removeKeyword(this)">
-												<i class="fas fa-times"></i>
-											</button>
-										</div>
-									</div>
-									<div class="card-body">
-										<span class="tag tag-1">Category 1</span>
-										<span class="tag tag-2">Category 2</span>
-										<span class="tag tag-3 tag-active">Category 3</span>
-										<span class="tag tag-c">Curse</span>
-									</div>
-								</div>
-								<!-- PLACEHOLDERS, REMOVE -->
-								<div class="keyword card col-3 inactive" id="k_1">
-									<div class="card-header">									
-										<span class="draggable"></span>
-										<input type="text" value="Placeholder2" onchange="renameKeyword(this)" class="form-control keyword-name">
-										<div class="keyword-control">
-											<div class="switch">
-												<input type="checkbox" class="folder-active" value="" role="switch" switch aria-label="..." onchange="toggleKeyword(this)">
-											</div>
-											<button class="btn-solid theme-danger btn-icon btn-xs" onclick="removeKeyword(this)">
-												<i class="fas fa-times"></i>
-											</button>
-										</div>
-									</div>
-									<div class="card-body">
-										<span class="tag tag-1">Category 1</span>
-										<span class="tag tag-2">Category 2</span>
-										<span class="tag tag-3 tag-active">Category 3</span>
-										<span class="tag tag-c">Curse</span>
-									</div>
-								</div>
-								<div class="keyword card col-3 inactive" id="k_1">
-									<div class="card-header">									
-										<span class="draggable"></span>
-										<input type="text" value="Placeholder3" onchange="renameKeyword(this)" class="form-control keyword-name">
-										<div class="keyword-control">
-											<div class="switch">
-												<input type="checkbox" class="folder-active" value="" role="switch" switch aria-label="..." onchange="toggleKeyword(this)">
-											</div>
-											<button class="btn-solid theme-danger btn-icon btn-xs" onclick="removeKeyword(this)">
-												<i class="fas fa-times"></i>
-											</button>
-										</div>
-									</div>
-									<div class="card-body">
-										<span class="tag tag-1">Category 1</span>
-										<span class="tag tag-2">Category 2</span>
-										<span class="tag tag-3 tag-active">Category 3</span>
-										<span class="tag tag-c">Curse</span>
-									</div>
-								</div>
-								<div class="keyword card col-3 inactive" id="k_1">
-									<div class="card-header">									
-										<span class="draggable"></span>
-										<input type="text" value="Placeholder4" onchange="renameKeyword(this)" class="form-control keyword-name">
-										<div class="keyword-control">
-											<div class="switch">
-												<input type="checkbox" class="folder-active" value="" role="switch" switch aria-label="..." onchange="toggleKeyword(this)">
-											</div>
-											<button class="btn-solid theme-danger btn-icon btn-xs" onclick="removeKeyword(this)">
-												<i class="fas fa-times"></i>
-											</button>
-										</div>
-									</div>
-									<div class="card-body">
-										<span class="tag tag-1">Category 1</span>
-										<span class="tag tag-2">Category 2</span>
-										<span class="tag tag-3 tag-active">Category 3</span>
-										<span class="tag tag-c">Curse</span>
-									</div>
-								</div>
-								<div class="keyword card col-3 inactive" id="k_1">
-									<div class="card-header">									
-										<span class="draggable"></span>
-										<input type="text" value="Placeholder5" onchange="renameKeyword(this)" class="form-control keyword-name">
-										<div class="keyword-control">
-											<div class="switch">
-												<input type="checkbox" class="folder-active" value="" role="switch" switch aria-label="..." onchange="toggleKeyword(this)">
-											</div>
-											<button class="btn-solid theme-danger btn-icon btn-xs" onclick="removeKeyword(this)">
-												<i class="fas fa-times"></i>
-											</button>
-										</div>
-									</div>
-									<div class="card-body">
-										<span class="tag tag-1">Category 1</span>
-										<span class="tag tag-2">Category 2</span>
-										<span class="tag tag-3 tag-active">Category 3</span>
-										<span class="tag tag-c">Curse</span>
-									</div>
-								</div>
-							</div>
-							<!-- PLACEHOLDERS, REMOVE -->
+							<div class="accordion-body"></div>
 						</details>
 						<details id="curses" class="accordion-item not-sortable">
 							<summary class="accordion-header">
@@ -401,6 +342,28 @@
 				<div class="accordion-body"></div>
 			</details>
 		</template>
+		<template id="keyword-template">
+			<div class="keyword card col-3" id="">
+				<div class="card-header">									
+					<span class="draggable"></span>
+					<input type="text" value="Placeholder" onchange="renameKeyword(this)" class="form-control keyword-name">
+					<div class="keyword-control">
+						<div class="switch">
+							<input type="checkbox" class="keyword-active" value="" role="switch" switch aria-label="..." onchange="toggleKeyword(this)">
+						</div>
+						<button class="btn-solid theme-danger btn-icon btn-xs" onclick="removeKeyword(this)">
+							<i class="fas fa-times"></i>
+						</button>
+					</div>
+				</div>
+				<div class="card-body">
+					<span class="tag tag-1" onclick="categorizeKeyword(this, 1)">Category 1</span>
+					<span class="tag tag-2" onclick="categorizeKeyword(this, 2)">Category 2</span>
+					<span class="tag tag-3" onclick="categorizeKeyword(this, 3)">Category 3</span>
+					<span class="tag tag-c" onclick="categorizeKeyword(this, -1)">Curse</span>
+				</div>
+			</div>
+		</template>
 	</main>
 	<footer class="footer mt-auto py-3 bg-1">
 		<div class="container text-center">
@@ -409,7 +372,7 @@
 				<button class="btn-solid theme-secondary btn-sm" data-bs-toggle="dialog" data-bs-target="#dataNoticeDialog"><i class="fas fa-info-circle"></i> View data notice <i class="fas fa-info-circle"></i></button>
 			</span>
 			<div class="fg-2 mt-2">
-				v0.0.9
+				v0.0.10
 				- Developed by <a href="https://www.furaffinity.net/user/Leniovias" target="_blank">Leniovias</a>
 				- Idea by <a href="https://www.furaffinity.net/user/N1k0" target="_blank">N1k0</a>
 			</span>

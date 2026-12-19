@@ -210,25 +210,26 @@ body.loading:after {
 	margin-bottom: 3px;
 	border-radius: 4px;
 	font-size: 0.875rem;
+	color: var(--bs-fg-body);
 }
 
 .tag-1 {
-	background: #0000FF77;
+	background: color-mix(in srgb, var(--bs-bg-body) 60%, #0000FF 40%);
 	border-color: #0000FFFF;
 }
 
 .tag-2 {
-	background: #FF00FF77;
+	background: color-mix(in srgb, var(--bs-bg-body) 50%, #FF00FF 75%);
 	border-color: #FF00FFFF;
 }
 
 .tag-3 {
-	background: #00FF3377;
+	background: color-mix(in srgb, var(--bs-bg-body) 60%, #00FF33 60%);
 	border-color: #00FF33FF;
 }
 
 .tag-c {
-	background: #FF000077;
+	background: color-mix(in srgb, var(--bs-bg-body) 35%, #FF0000 65%);
 	border-color: #FF0000FF;
 }
 
@@ -245,6 +246,10 @@ body.loading:after {
 
 #folders > details.ui-sortable-helper {
 	left: inherit !important; /* fixes weird offset */
+}
+
+#folders > details.ui-sortable-helper span.draggable:before {
+	cursor: grabbing !important;
 }
 
 #folders > details > summary {
@@ -286,11 +291,11 @@ body.loading:after {
 }
 
 #folders > #curses {
-	background: #FF000011;
+	background: color-mix(in srgb, var(--bs-bg-body) 95%, #FF0000 5%);
 }
 
 #folders > #curses > summary {
-	background: #FF000033;
+	background: color-mix(in srgb, var(--bs-bg-body) 75%, #FF0000 25%);
 	border-color: #FF0000FF;
 }
 
@@ -356,6 +361,10 @@ body.loading:after {
 }
 
 /* keywords */
+
+body.is-dragging-keyword {
+	cursor: grabbing !important;
+}
 
 body.is-dragging-keyword #keyword-container {
 	pointer-events: none;
@@ -493,10 +502,64 @@ body.is-dragging-keyword #folders > details {
 #keyword-container div.keyword > div.card-body .tag:not(.tag-active):not(:hover) {
 	padding: 2px 4px;
 	border-width: 1px;
-	filter: grayscale(0.8);
+	filter: grayscale(0.9);
+	opacity: 0.4;
 }
 
 #folders > details:not(.inactive) > div.accordion-body > div.keyword.inactive {
+	opacity: 0.5;
+}
+
+/* keyword toolbar */
+
+#keyword-container .mode-toggle-container {
+	display: flex;
+	flex-direction: row;
+}
+
+#keyword-container .mode-toggle-container button {
+	width: 50%;
+	margin: 0;
+}
+
+#keyword-container .mode-toggle-container #keyword-edit-mode-btn {
+	border-radius: 8px 0 0 8px;
+	transition: opacity linear 0.2s;
+}
+
+#keyword-container .mode-toggle-container #keyword-select-mode-btn {
+	border-radius: 0 8px 8px 0;
+	transition: opacity linear 0.2s;
+}
+
+#keyword-container[mode="select"] .mode-toggle-container #keyword-edit-mode-btn:not(:hover),
+#keyword-container[mode="edit"] .mode-toggle-container #keyword-select-mode-btn:not(:hover) {
+	opacity: 0.5;
+}
+
+#keyword-container[mode="edit"] .show-mode-select,
+#keyword-container[mode="edit"] .selectable {
+	display: none;
+}
+
+#keyword-container[mode="select"] .show-mode-edit,
+#keyword-container[mode="select"] .draggable {
+	display: none;
+}
+
+#keyword-container .select-mode-controls {
+	--bs-gutter-x: 10px;
+}
+
+#keyword-container .select-mode-controls button {
+	width: calc(50% - 5px);
+}
+
+#keyword-container #keyword-category-field option:first-child {
+	background: var(--bs-control-bg);
+}
+
+#keyword-container #keyword-folder-field:disabled {
 	opacity: 0.5;
 }
 

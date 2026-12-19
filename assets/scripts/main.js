@@ -17,11 +17,17 @@ window._randrawmizer = {
 			todos: 1
 		}
 	},
-	folders: [],
-	keywords: [],
-	todos: [],
+	folders: new Map(),
+	keywords: new Map(),
+	todos: new Map(),
+	nofolder_keywords: new Set(),
+	curse_keywords: new Set(),
 	folder_sort_order: [] // use like arraylist
 };
+
+// Init global control vars
+let mode = "edit";
+let selected = new Set();
 
 $(function() {
 	console.log("Window loaded.");
@@ -38,14 +44,26 @@ $(function() {
 		// Load saved folders
 		if(window._randrawmizer.folders) {
 			window._randrawmizer.folder_sort_order.forEach((id) => {
-				initFolder(window._randrawmizer.folders[id]);
+				initFolder(window._randrawmizer.folders.get(id));
 			});
 		}
 		
 		
 		// Load saved keywords
 		if(window._randrawmizer.keywords) {
-		
+			window._randrawmizer.keywords.forEach((value, key) => {
+				initKeyword(value);
+			});
+			
+			// Re-Organize Folders
+			organizeFolder($("#nofolder"));
+			window._randrawmizer.folder_sort_order.forEach((id) => {
+				organizeFolder($("#f_"+id));
+			});
+			organizeFolder($("#curses"));
+			
+			// Calculate category numbers
+			recountCategories();
 		}
 
 
@@ -63,7 +81,7 @@ $(function() {
         stop: function( event, ui ) {
           ui.item.children( "summary" ).triggerHandler( "focusout" );
 		  
-		  sortFolder(ui.item[0]);
+		  moveFolder(ui.item[0]);
         }
       });
 
