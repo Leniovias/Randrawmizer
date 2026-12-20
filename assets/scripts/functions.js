@@ -36,13 +36,13 @@ function changeMode(switch_to) {
 		$('#keyword-category-field, #keyword-folder-field').val(switch_to == "edit" ? 0 : -2);
 		$('#keyword-category-field').removeClass('tag-1 tag-2 tag-3 tag-c');
 		
-		// Mode specific settings
-		if(switch_to == "edit") {
+		// adjust search bar
+		$('#search-field-container').toggleClass('xl:col-10', switch_to !== "select").toggleClass('xl:col-6', switch_to === "select");
+		$('#search-field-actions').toggleClass('xl:col-2', switch_to !== "select").toggleClass('xl:col-6', switch_to === "select");
 		
-		}
-		else if(switch_to == "select"){
-		
-		}
+		$('.selectable').prop('checked', 0);
+		selected.clear();
+		$('#keyword-select-count').text(0);
 		
 		mode = switch_to;
 	}
@@ -366,35 +366,6 @@ function toggleFolder(elem) {
 	saveBrowserData();
 }
 
-function organizeFolder($folder_elem, open_folder = false) {
-	// Sort by keywords
-	const $body = $(".accordion-body", $folder_elem);
-	const $keywords = $body.children(".keyword");
-	
-	if($keywords.length > 0) {
-		const sorted = $keywords.get().sort((a, b) => {
-			const nameA = $(a).find("input.keyword-name").val() || "";
-			const nameB = $(b).find("input.keyword-name").val() || "";
-
-			return nameA.trim().localeCompare(nameB.trim(), undefined, {
-				sensitivity: "base"
-			});
-		});
-		
-		$(sorted).appendTo($body);
-	}
-	
-	// Edit number of elements
-	let num_elements = $('.keyword', $folder_elem).length;
-	$('.entries', $folder_elem).text(num_elements);
-	$('.entries', $folder_elem).text(num_elements);
-	
-	// Open folder
-	if(open_folder) {
-		$folder_elem.prop("open", 1);
-	}
-}
-
 /**************************************************/
 /*************** KEYWORD MANAGEMENT ***************/
 /**************************************************/
@@ -517,16 +488,17 @@ function moveKeyword(keyword_elem) {
 function renameKeyword(elem) {
 	const keyword_elem = $(elem).closest('.keyword')[0];
 	const keyword_id = parseInt(keyword_elem.id.substring(2));
+	const keyword = window._randrawmizer.keywords.get(keyword_id);
 	
 	if(elem.value.trim() === "") {
 		alert("Error: Keyword cannot be empty!");
 		
-		elem.value = window._randrawmizer.keywords.get(keyword_id).name;
+		elem.value = keyword.name;
 	}
 	else {
-		window._randrawmizer.keywords.get(keyword_id).name = elem.value;
+		keyword.name = elem.value;
 	
-		organizeFolder($(getKeywordFolderId(window._randrawmizer.keywords.get(keyword_id).category, window._randrawmizer.keywords.get(keyword_id).folder)));
+		organizeFolder($(getKeywordFolderId(keyword.category, keyword.folder)));
 		
 		saveBrowserData();
 	}
@@ -542,6 +514,36 @@ function toggleKeyword(elem) {
 	saveBrowserData();
 }
 
+function categorizeKeyword(elem, category, skip_save = false) {
+	const keyword_elem = $(elem).closest('.keyword')[0];
+	const keyword_id = parseInt(keyword_elem.id.substring(2));
+	const keyword = window._randrawmizer.keywords.get(keyword_id);
+	
+	if(keyword.category !== category) {
+		$('.tag', keyword_elem).removeClass('tag-active');
+		$(elem).addClass('tag-active');
+		
+		// Special case: Move from/to Curse
+		if((keyword.category > 0 && category < 0) || (keyword.category < 0 && category > 0)) {
+			// Physical move
+			let new_folder_id = getKeywordFolderId(category, 0);
+			$('.accordion-body', new_folder_id)[0].append(keyword_elem);
+			organizeFolder($(new_folder_id));
+		
+			// Data
+			removeKeywordFromFolder(keyword_id, keyword.category, keyword.folder);
+			addKeywordToFolder(keyword_id, category, 0);
+			keyword.folder = 0;
+		}
+		
+		keyword.category = category;
+		
+		if(!skip_save) {
+			saveBrowserData();
+		}
+	}
+}
+
 function recountCategories() {
 	let count = [];
 	
@@ -555,6 +557,10 @@ function recountCategories() {
 	$('#cat-c-total').text("("+(count[-1] ?? 0)+")");
 }
 
+/**************************************************/
+/*********** KEYWORD-FOLDER-INTERACTION ***********/
+/**************************************************/
+
 function getKeywordFolderId(category_id, folder_id) {
 	if(category_id === -1) {
 		return '#curses';
@@ -565,6 +571,19 @@ function getKeywordFolderId(category_id, folder_id) {
 	}
 	
 	return '#f_'+folder_id;
+}
+
+function getKeywordsByFolderName(folder_name) {
+	if(folder_name === "curses") {
+		return window._randrawmizer.curse_keywords;
+	}
+	
+	if(folder_name === "nofolder") {
+		return window._randrawmizer.nofolder_keywords;
+	}
+	
+	const folder_id = parseInt(folder_name.substring(2));
+	return window._randrawmizer.folders.get(folder_id).keywords;
 }
 
 function addKeywordToFolder(keyword_id, category_id, folder_id) {
@@ -678,9 +697,118 @@ function makeKeywordsSortable(folders) {
 	});
 }
 
+function organizeFolder($folder_elem, open_folder = false) {
+	// Sort by keywords
+	const $body = $(".accordion-body", $folder_elem);
+	const $keywords = $body.children(".keyword");
+	
+	if($keywords.length > 0) {
+		const sorted = $keywords.get().sort((a, b) => {
+			const nameA = $(a).find("input.keyword-name").val() || "";
+			const nameB = $(b).find("input.keyword-name").val() || "";
+
+			return nameA.trim().localeCompare(nameB.trim(), undefined, {
+				sensitivity: "base",
+				numeric: true
+			});
+		});
+		
+		$(sorted).appendTo($body);
+	}
+	
+	// Edit number of elements
+	let num_elements = $('.keyword', $folder_elem).length;
+	$('.entries', $folder_elem).text(num_elements);
+	$('.entries', $folder_elem).text(num_elements);
+	
+	// Open folder
+	if(open_folder) {
+		$folder_elem.prop("open", 1);
+	}
+}
+
+/**************************************************/
+/************ SEARCH BAR & CONVENIENCE ************/
+/**************************************************/
+
+function pinToolbar() {
+	$('#toolbar-container').toggleClass('pinned');
+}
+
+function filterKeywords() {
+	const filter_val = String($("#search-field").val() ?? "").trim().toLowerCase();
+	const $folders = $("#folders details.accordion-item");
+	const $keywords = $folders.find(".keyword");
+
+	if (filter_val === "") {
+		$keywords.removeClass("hide");
+		return;
+	}
+
+	const $matches = $keywords.filter(function () {
+		const input = this.querySelector("input.keyword-name");
+		const val = input ? input.value : "";
+		return val.toLowerCase().includes(filter_val);
+	});
+
+	$keywords.addClass("hide");
+	$matches.removeClass("hide");
+
+	const $matchedFolders = $matches.closest("details.accordion-item");
+	$folders.not($matchedFolders).prop("open", false);
+	$matchedFolders.prop("open", true);
+}
+
+function clearSearch() {
+	if($('#search-field').val() !== '') {
+		$('#search-field').val('');
+		
+		$('#folders details.accordion-item .keyword').removeClass('hide');
+	}
+}
+
+function expandOrCollapse(expand = null) {
+	if(expand === null) {
+		expand = $('#folders details.accordion-item:open').length == 0;
+	}
+	
+	$('#folders details.accordion-item').prop('open', expand);
+}
+
 /**************************************************/
 /****************** MASS ACTIONS ******************/
 /**************************************************/
+
+function selectFolder(elem) {
+	const folder_elem = $(elem).closest('details')[0];
+	const folder_keywords = getKeywordsByFolderName(folder_elem.id);
+	
+	if(elem.checked) {
+		selected = selected.union(folder_keywords);
+		$('.selectable', $(folder_elem)).prop('checked', true);
+	}
+	else {
+		selected = selected.difference(folder_keywords);
+		$('.selectable', $(folder_elem)).prop('checked', false);
+	}
+	
+	$('#keyword-select-count').text(selected.size);
+}
+
+function selectKeyword(elem) {
+	const keyword_elem = $(elem).closest('.keyword')[0];
+	const keyword_id = parseInt(keyword_elem.id.substring(2));
+	
+	if(elem.checked) {
+		selected.add(keyword_id);
+	}
+	else {
+		selected.delete(keyword_id);
+		$('summary .selectable', $(keyword_elem).closest('details')).prop('checked', false);
+	}
+	
+	$('#keyword-select-count').text(selected.size);
+}
 
 /**************************************************/
 /******************* GENERATOR ********************/

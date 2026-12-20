@@ -4,18 +4,18 @@
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 		<title>RanDRAWmizer</title>
-		<link rel="stylesheet" href="assets/style.css?v=0.0.11">
+		<link rel="stylesheet" href="assets/style.css?v=0.0.12">
 		<link rel="icon" type="image/x-icon" href="images/icon.png">
 		<link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
-		<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+		<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
 		<link href="https://cdn.jsdelivr.net/npm/jquery-ui@1.14.2/themes/base/theme.min.css" rel="stylesheet">
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js" integrity="sha512-LAwtVcZXPhBWVFQr9JK27ozsjKIZWJ6Y811gxInOV82L55pvK12upCcTye8dhlVJ5iIllnd4LO0zq9Ue80vxbQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 		<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
 		<script src="https://cdn.jsdelivr.net/npm/jquery-ui@1.14.2/dist/jquery-ui.min.js"></script>
 		<script src="https://cdn.jsdelivr.net/npm/@rwap/jquery-ui-touch-punch@1.1.5/jquery.ui.touch-punch.min.js"></script>
 		<!-- page scripts -->
-		<script src="assets/scripts/functions.js?v=0.0.11"></script>
-		<script src="assets/scripts/main.js?v=0.0.11"></script>
+		<script src="assets/scripts/functions.js?v=0.0.12"></script>
+		<script src="assets/scripts/main.js?v=0.0.12"></script>
 	</head>
 	<body class="d-flex flex-column h-100 loading">
 		<div class="sidebar-blocker"></div>
@@ -135,264 +135,307 @@
 						</div>
 					</div>
 				</div>
-			</ul>
-		</nav>
-		
-		<!-- main container -->
-		<div class="container pb-5">
-			<h1 class="mt-5">RanDRAWmizer</h1>
-			<div class="container my-5">
-				<div class="position-relative p-5 text-center fg-secondary bg-body border border-dashed rounded-5 generator-container d-flex flex-column justify-content-center">
-					<div class="generator-container-content">
-						<div id="generator-content-starter" class="d-flex flex-column justify-content-center align-items-center">
-							<h1 class="fg-emphasis-inverse">Ready to draw?</h1>
-							<button type="button" class="btn-solid theme-success w-50 mt-4" onclick="start_randomizer()">START RANDOMIZER</button>
-							<div class="row md:col-6 mt-4">
-								<div class="col-6">
-									<button type="button" class="btn-solid theme-secondary w-100" onclick="toggleSidebar($('#todo-btn')[0])">Open To-Do List</button>
-								</div>
-								<div class="col-6">
-									<button type="button" class="btn-solid theme-secondary w-100" onclick="toggleSidebar($('#settings-btn')[0])">Change settings</button>
+			</nav>
+			
+			<!-- main container -->
+			<div class="container pb-5">
+				<h1 class="mt-5">RanDRAWmizer</h1>
+				<div class="container my-5">
+					<div class="position-relative p-5 text-center fg-secondary bg-body border border-dashed rounded-5 generator-container d-flex flex-column justify-content-center">
+						<div class="generator-container-content">
+							<div id="generator-content-starter" class="d-flex flex-column justify-content-center align-items-center">
+								<h1 class="fg-emphasis-inverse">Ready to draw?</h1>
+								<button type="button" class="btn-solid theme-success w-50 mt-4" onclick="start_randomizer()">START RANDOMIZER</button>
+								<div class="row md:col-6 mt-4">
+									<div class="col-6">
+										<button type="button" class="btn-solid theme-secondary w-100" onclick="toggleSidebar($('#todo-btn')[0])">Open To-Do List</button>
+									</div>
+									<div class="col-6">
+										<button type="button" class="btn-solid theme-secondary w-100" onclick="toggleSidebar($('#settings-btn')[0])">Change settings</button>
+									</div>
 								</div>
 							</div>
-						</div>
-						<div>
-							Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.  
-							
-							Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi. Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat.  
-							
-							Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.  
-							
-							Nam liber tempor cum soluta nobis eleifend option congue nihil imperdiet doming id quod mazim placerat facer possim assum. Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat.  
-							
-							Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis.   
-							
+							<div>
+								Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.  
+								
+								Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi. Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat.  
+								
+								Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.  
+								
+								Nam liber tempor cum soluta nobis eleifend option congue nihil imperdiet doming id quod mazim placerat facer possim assum. Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat.
+							</div>
 						</div>
 					</div>
 				</div>
-			</div>
-			<div class="container my-5 pb-10" id="keyword-container" mode="edit">
-				<div class="position-relative p-5 text-center fg-secondary bg-body border border-dashed rounded-5">
-					<h1 class="fg-emphasis-inverse">Keywords</h1>
-					<div class="mb-5">
-						TODO: Keyword category switch
-						<br>
-						TODO: Select, (Mass) Action
-						<br>
-						TODO: Search
-						<br>
-						TODO: Undo delete
-					</div>
-					<div class="row mb-5" id="keyword-toolbar">
-						<div class="xl:col-2 mode-toggle-container mb-2">
-							<button id="keyword-edit-mode-btn" class="btn-solid theme-success" onclick="changeMode('edit')">Edit</button>
-							<button id="keyword-select-mode-btn" class="btn-solid theme-primary" onclick="changeMode('select')">Select</button>
+				<div class="container my-5 pb-10" id="keyword-container" mode="edit">
+					<div class="position-relative p-5 text-center fg-secondary bg-body border border-dashed rounded-5">
+						<h1 class="fg-emphasis-inverse">
+							Keywords
+						</h1>
+						<div class="mb-5">
+							TODO: Mass Select, Mass Action
 						</div>
-						<div class="xl:col-3 mb-2">
-							<input type="text" id="keyword-name-field" class="form-control show-mode-edit" placeholder="Add new Keyword(s)..." data-bs-html="true" data-bs-toggle="tooltip" data-bs-title="You can add multiple keywords by separating them with a <b>;</b> semicolon!">
-							<span id="keyword-select-info" class="show-mode-select"><span id="keyword-select-count">0</span> keyword(s) selected</span>
-						</div>
-						<div class="lg:col-9 xl:col-5 mb-2">
-							<div class="row">
-								<div class="col">
-									<select class="form-control" id="keyword-category-field" onchange="categoryFieldOnChange(this)">
-										<option class="show-mode-select fst-italic" value="-2">
-											Category unchanged
-										</option>
-										<option class="show-mode-edit" value="0" selected>
-											* Select category...
-										</option>
-										<option class="tag-select-1 tag-1" value="1">
-											Category 1
-											<span id="cat-1-total">(0)</span>
-										</option>
-										<option class="tag-select-2 tag-2" value="2">
-											Category 2
-											<span id="cat-2-total">(0)</span>
-										</option>
-										<option class="tag-select-3 tag-3" value="3">
-											Category 3 <span id="cat-3-total">(0)</span>
-										</option>
-										<option class="tag-select-c tag-c" value="-1">
-											Curse <span id="cat-c-total">(0)</span>
-										</option>
-									</select>
+						<div id="toolbar-container">
+							<div class="mb-3 p-3 position-relative" id="keyword-toolbar">
+								<h4 class="mb-4">
+									Manage Keywords
+									<span id="keyword-select-count" class="show show-mode-select">0</span>
+									<span class="pin-toolbar" onclick="pinToolbar()">
+										<i class="fa-solid fa-thumbtack"></i>
+										<i class="fa-solid fa-thumbtack-slash"></i>
+									</span>
+								</h4>
+								<div class="row">
+									<div class="xl:col-2 mode-toggle-container">
+										<button id="keyword-edit-mode-btn" class="btn-solid theme-success" onclick="changeMode('edit')">Add/Edit</button>
+										<button id="keyword-select-mode-btn" class="btn-solid theme-primary" onclick="changeMode('select')">Select</button>
+									</div>
+									<div class="xl:col-3">
+										<input type="text" id="keyword-name-field" class="form-control show-mode-edit" placeholder="Add new Keyword(s)..." data-bs-html="true" data-bs-toggle="tooltip" data-bs-title="You can add multiple keywords by separating them with a <b>;</b> semicolon!">
+										
+										<div class="row show-mode-select select-mode-controls">
+											<button type="button" class="btn-solid theme-warning text-nowrap" onclick="editSelectedKeywords()">
+												<i class="fas fa-pencil"></i> Edit
+											</button>
+											<button type="button" class="btn-solid theme-success text-nowrap" onclick="duplicateSelectedKeywords()">
+												<i class="fas fa-copy"></i> Clone
+											</button>
+											<button type="button" class="btn-solid theme-danger text-nowrap" onclick="removeSelectedKeywords()">
+												<i class="fas fa-trash"></i> Delete
+											</button>
+										</div>
+									</div>
+									<div class="lg:col-9 xl:col-5">
+										<div class="row">
+											<div class="col">
+												<select class="form-control" id="keyword-category-field" onchange="categoryFieldOnChange(this)">
+													<option class="show-mode-select fst-italic" value="-2">
+														Category unchanged
+													</option>
+													<option class="show-mode-edit" value="0" selected>
+														* Select category...
+													</option>
+													<option class="tag-select-1 tag-1" value="1">
+														Category 1
+														<span id="cat-1-total">(0)</span>
+													</option>
+													<option class="tag-select-2 tag-2" value="2">
+														Category 2
+														<span id="cat-2-total">(0)</span>
+													</option>
+													<option class="tag-select-3 tag-3" value="3">
+														Category 3 <span id="cat-3-total">(0)</span>
+													</option>
+													<option class="tag-select-c tag-c" value="-1">
+														Curse <span id="cat-c-total">(0)</span>
+													</option>
+												</select>
+											</div>
+											<div class="col">
+												<select class="form-control" id="keyword-folder-field">
+													<option class="show-mode-select fst-italic" value="-2">Folder unchanged</option>
+													<option value="0" selected>No folder</option>
+												</select>
+											</div>
+										</div>
+									</div>
+									<div class="lg:col-3 xl:col-2">
+										<button type="button" class="btn-solid theme-success text-nowrap show-mode-edit w-100" onclick="addKeyword()">
+											<i class="fas fa-plus-circle"></i> Add Keyword(s)
+										</button>
+										<select class="form-control show-mode-select" id="keyword-status-field">
+											<option class="fst-italic" value="-2" selected>
+												Status unchanged
+											</option>
+											<option value="1">
+												Turn on
+											</option>
+											<option value="0">
+												Turn off
+											</option>
+										</select>
+									</div>
 								</div>
-								<div class="col">
-									<select class="form-control" id="keyword-folder-field">
-										<option class="show-mode-select fst-italic" value="-2">Folder unchanged</option>
-										<option value="0" selected>No folder</option>
-									</select>
+							</div>
+							<div class="mb-3 p-3" id="search-toolbar">
+								<div class="row">
+									<div id="search-field-container" class="xl:col-10 position-relative">
+										<input type="text" id="search-field" class="form-control" placeholder="Search keywords..." oninput="filterKeywords()" />
+										<span id="search-clear" onclick="clearSearch()"><i class="fas fa-trash"></i></span>
+									</div>
+									<div id="search-field-actions" class="xl:col-2">
+										<div class="row">
+											<div class="col show-mode-select">
+											Select visible
+											</div>
+											<div class="col show-mode-select">
+											Clear visible
+											</div>
+											<div class="col">
+												<button id="expand-collapse-btn" type="button" class="btn-solid theme-secondary text-nowrap w-100" onclick="expandOrCollapse()"></button>
+											</div>
+										</div>
+									</div>
 								</div>
 							</div>
 						</div>
-						<div class="lg:col-3 xl:col-2 mb-2">
-							<button type="button" class="btn-solid theme-success text-nowrap show-mode-edit w-100" onclick="addKeyword()">
-								<i class="fas fa-plus-circle"></i> Add Keyword(s)
+						<div id="folders" class="accordion accordion-gap mb-5 mt-3">
+							<details id="nofolder" class="accordion-item not-sortable">
+								<summary class="accordion-header">
+									<input type="checkbox" class="selectable" onclick="selectFolder(this)" />
+									No folder
+									<div class="folder-control">
+										<div class="entries">0</div>
+									</div>
+								</summary>
+								<div class="accordion-body"></div>
+							</details>
+							<details id="curses" class="accordion-item not-sortable">
+								<summary class="accordion-header">
+									<input type="checkbox" class="selectable" onclick="selectFolder(this)" />
+									Curses
+									<div class="folder-control">
+										<div class="entries">0</div>
+									</div>
+								</summary>
+								<div class="accordion-body"></div>
+							</details>
+						</div>
+						<div class="d-flex align-items-center gap-2">
+							<input type="text" id="addfolder" class="form-control flex-grow-1" style="min-width: 0;" placeholder="Add new folder...">
+							<button type="button" class="btn-solid theme-success flex-shrink-0 text-nowrap" onclick="addFolder()">
+								<i class="fas fa-plus-circle"></i> Add Folder
 							</button>
-							<div class="row show-mode-select select-mode-controls">
-								<button type="button" class="btn-solid theme-warning text-nowrap" onclick="editSelectedKeywords()">
-									<i class="fas fa-pencil"></i> Edit
-								</button>
-								<button type="button" class="btn-solid theme-danger text-nowrap" onclick="removeSelectedKeywords()">
-									<i class="fas fa-trash"></i> Delete
-								</button>
+						</div>
+					</div>
+				</div>
+			</div>
+			
+			<!-- dialog elements -->
+			<dialog id="dataNoticeDialog" class="dialog rounded-4 shadow w-340px">
+				<div class="dialog-header border-0">
+					<h1 class="dialog-title">Data notice</h1>
+					<button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+				</div>
+				<div class="dialog-body pt-0 border-bottom">
+					<p>This tool works 100% within your own browser and uses your browser cache to save data. No cookies are used and no data is transferred to any server or online service.</p>
+					<p>That also means that you cannot transfer data between two different browsers or devices.</p>
+					<p>For safety reasons, the maximum storage size for this tool is limited to 3MB - however, this should be more than sufficient for most users.</p>
+					<p class="fst-italic">If you want to clear your user data, you can do so using the button below.</p>
+					<p><b>WARNING:</b> Clearing browser data will also clear the data saved on this site! Export your keywords and to do list if you want to keep them! (Keywords can then be imported again)</p>
+					<h5>Currently used data</h5>
+					<div id="dataUsage" class="progress" role="progressbar" aria-label="Data usage" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+						<div class="progress-bar" style="width: 10%">10%</div>
+					</div>
+				</div>
+				<div class="dialog-footer flex-column border-0">
+					<button type="button" class="btn-solid theme-danger w-100" onclick="clearData()">Clear data & reload</button>
+					<button type="button" class="btn-solid theme-secondary w-100" data-bs-dismiss="dialog">Close</button>
+				</div>
+			</dialog>
+			
+			<dialog id="helpDialog" class="dialog rounded-4 shadow w-340px">
+				<div class="dialog-header border-0">
+					<h1 class="dialog-title">How to use</h1>
+					<button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+				</div>
+				<div class="dialog-body pt-0 border-bottom">
+					INSERT DESCRIPTION HERE
+				</div>
+				<div class="dialog-footer flex-column border-0">
+					<button type="button" class="btn-solid theme-secondary w-100" data-bs-dismiss="dialog">Close</button>
+				</div>
+			</dialog>
+			
+			<dialog id="importDialog" class="dialog rounded-4 shadow w-340px">
+				<div class="dialog-header border-0">
+					<h1 class="dialog-title">Import Data</h1>
+					<button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+				</div>
+				<div class="dialog-body pt-0 border-bottom">
+					<p>If you have previously exported data from this tool, you can import it here!</p>
+					<h5>What to import?</h5>
+					<p><label for="import_settings"><input type="checkbox" /> Settings</label></p>
+					<p><label for="import_keywords"><input type="checkbox" /> Keywords</label></p>
+					<p><label for="import_todos"><input type="checkbox" /> To-Do List</label></p>
+					<h5>Select file</h5>
+					<p><input type="file" class="form-control" id="import_file" accept="application/json"></p>
+				</div>
+				<div class="dialog-footer flex-column border-0">
+					<button type="button" class="btn-solid theme-success w-100" onclick="importData()">Import data & reload</button>
+					<button type="button" class="btn-solid theme-danger w-100" data-bs-dismiss="dialog">Abort</button>
+				</div>
+			</dialog>
+			
+			<dialog id="randomizerDialog" class="dialog rounded-4 shadow" style="min-width: 80vw;">
+				<div class="dialog-header border-0">
+					<h1 class="dialog-title">Randomize</h1>
+					<button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+				</div>
+				<div class="dialog-body pt-0 border-bottom">
+					<button type="button" class="btn-solid theme-success w-100" onclick="start_randomizer()">START RANDOMIZER</button>
+				</div>
+				<div class="dialog-footer flex-column border-0">
+					<button type="button" class="btn-solid theme-secondary w-100" data-bs-dismiss="dialog">Close</button>
+				</div>
+			</dialog>
+			
+			<!-- templates -->
+			<template id="folder-template">
+				<details class="accordion-item" id="">
+					<summary class="accordion-header">
+						<span class="draggable"></span>									
+						<input type="checkbox" class="selectable" onclick="selectFolder(this)" />
+						<input type="text" value="Placeholder" onchange="renameFolder(this)" class="form-control folder-name">
+						<div class="folder-control">
+							<div class="entries">0</div>
+							<div class="switch">
+								<input type="checkbox" class="folder-active" value="" role="switch" switch aria-label="..." onchange="toggleFolder(this)">
 							</div>
+							<button class="btn-solid theme-danger btn-icon btn-xs" onclick="removeFolder(this)">
+								<i class="fas fa-times"></i>
+							</button>
+						</div>
+					</summary>
+					<div class="accordion-body"></div>
+				</details>
+			</template>
+			<template id="keyword-template">
+				<div class="keyword card col-3" id="">
+					<div class="card-header">									
+						<span class="draggable"></span>									
+						<input type="checkbox" class="selectable" onclick="selectKeyword(this)" />
+						<input type="text" value="Placeholder" onchange="renameKeyword(this)" class="form-control keyword-name">
+						<div class="keyword-control">
+							<div class="switch">
+								<input type="checkbox" class="keyword-active" value="" role="switch" switch aria-label="..." onchange="toggleKeyword(this)">
+							</div>
+							<button class="btn-solid theme-danger btn-icon btn-xs" onclick="removeKeyword(this)">
+								<i class="fas fa-times"></i>
+							</button>
 						</div>
 					</div>
-					<div id="folders" class="accordion accordion-gap mb-5">
-						<details id="nofolder" class="accordion-item not-sortable">
-							<summary class="accordion-header">
-								No folder
-								<div class="folder-control">
-									<div class="entries">0</div>
-								</div>
-							</summary>
-							<div class="accordion-body"></div>
-						</details>
-						<details id="curses" class="accordion-item not-sortable">
-							<summary class="accordion-header">
-								Curses
-								<div class="folder-control">
-									<div class="entries">0</div>
-								</div>
-							</summary>
-							<div class="accordion-body"></div>
-						</details>
-					</div>
-					<div class="d-flex align-items-center gap-2">
-						<input type="text" id="addfolder" class="form-control flex-grow-1" style="min-width: 0;" placeholder="Add new folder...">
-						<button type="button" class="btn-solid theme-success flex-shrink-0 text-nowrap" onclick="addFolder()">
-							<i class="fas fa-plus-circle"></i> Add Folder
-						</button>
+					<div class="card-body">
+						<span class="tag tag-1" onclick="categorizeKeyword(this, 1)">Category 1</span>
+						<span class="tag tag-2" onclick="categorizeKeyword(this, 2)">Category 2</span>
+						<span class="tag tag-3" onclick="categorizeKeyword(this, 3)">Category 3</span>
+						<span class="tag tag-c" onclick="categorizeKeyword(this, -1)">Curse</span>
 					</div>
 				</div>
+			</template>
+		</main>
+		<footer class="footer mt-auto py-3 bg-1">
+			<div class="container text-center">
+				<div class="fg-2">
+					<button id="help-btn" class="btn-solid theme-primary btn-sm" data-bs-toggle="dialog" data-bs-target="#helpDialog"><i class="fas fa-question-circle"></i> How to use <i class="fas fa-question-circle"></i></button>
+					<button id="data-btn" class="btn-solid theme-secondary btn-sm" data-bs-toggle="dialog" data-bs-target="#dataNoticeDialog"><i class="fas fa-info-circle"></i> View data notice <i class="fas fa-info-circle"></i></button>
+				</span>
+				<div class="fg-2 mt-2">
+					v0.0.12
+					- Developed by <a href="https://www.furaffinity.net/user/Leniovias" target="_blank">Leniovias</a>
+					- Idea by <a href="https://www.furaffinity.net/user/N1k0" target="_blank">N1k0</a>
+				</span>
 			</div>
-		</div>
-		
-		<!-- dialog elements -->
-		<dialog id="dataNoticeDialog" class="dialog rounded-4 shadow w-340px">
-			<div class="dialog-header border-0">
-				<h1 class="dialog-title">Data notice</h1>
-				<button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
-			</div>
-			<div class="dialog-body pt-0 border-bottom">
-				<p>This tool works 100% within your own browser and uses your browser cache to save data. No cookies are used and no data is transferred to any server or online service.</p>
-				<p>That also means that you cannot transfer data between two different browsers or devices.</p>
-				<p>For safety reasons, the maximum storage size for this tool is limited to 3MB - however, this should be more than sufficient for most users.</p>
-				<p class="fst-italic">If you want to clear your user data, you can do so using the button below.</p>
-				<p><b>WARNING:</b> Clearing browser data will also clear the data saved on this site! Export your keywords and to do list if you want to keep them! (Keywords can then be imported again)</p>
-				<h5>Currently used data</h5>
-				<div id="dataUsage" class="progress" role="progressbar" aria-label="Data usage" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
-					<div class="progress-bar" style="width: 10%">10%</div>
-				</div>
-			</div>
-			<div class="dialog-footer flex-column border-0">
-				<button type="button" class="btn-solid theme-danger w-100" onclick="clearData()">Clear data & reload</button>
-				<button type="button" class="btn-solid theme-secondary w-100" data-bs-dismiss="dialog">Close</button>
-			</div>
-		</dialog>
-		
-		<dialog id="helpDialog" class="dialog rounded-4 shadow w-340px">
-			<div class="dialog-header border-0">
-				<h1 class="dialog-title">How to use</h1>
-				<button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
-			</div>
-			<div class="dialog-body pt-0 border-bottom">
-				INSERT DESCRIPTION HERE
-			</div>
-			<div class="dialog-footer flex-column border-0">
-				<button type="button" class="btn-solid theme-secondary w-100" data-bs-dismiss="dialog">Close</button>
-			</div>
-		</dialog>
-		
-		<dialog id="importDialog" class="dialog rounded-4 shadow w-340px">
-			<div class="dialog-header border-0">
-				<h1 class="dialog-title">Import Data</h1>
-				<button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
-			</div>
-			<div class="dialog-body pt-0 border-bottom">
-				<p>If you have previously exported data from this tool, you can import it here!</p>
-				<h5>What to import?</h5>
-				<p><label for="import_settings"><input type="checkbox" /> Settings</label></p>
-				<p><label for="import_keywords"><input type="checkbox" /> Keywords</label></p>
-				<p><label for="import_todos"><input type="checkbox" /> To-Do List</label></p>
-				<h5>Select file</h5>
-				<p><input type="file" class="form-control" id="import_file" accept="application/json"></p>
-			</div>
-			<div class="dialog-footer flex-column border-0">
-				<button type="button" class="btn-solid theme-success w-100" onclick="importData()">Import data & reload</button>
-				<button type="button" class="btn-solid theme-danger w-100" data-bs-dismiss="dialog">Abort</button>
-			</div>
-		</dialog>
-		
-		<dialog id="randomizerDialog" class="dialog rounded-4 shadow" style="min-width: 80vw;">
-			<div class="dialog-header border-0">
-				<h1 class="dialog-title">Randomize</h1>
-				<button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
-			</div>
-			<div class="dialog-body pt-0 border-bottom">
-				<button type="button" class="btn-solid theme-success w-100" onclick="start_randomizer()">START RANDOMIZER</button>
-			</div>
-			<div class="dialog-footer flex-column border-0">
-				<button type="button" class="btn-solid theme-secondary w-100" data-bs-dismiss="dialog">Close</button>
-			</div>
-		</dialog>
-		
-		<!-- templates -->
-		<template id="folder-template">
-			<details class="accordion-item" id="">
-				<summary class="accordion-header">
-					<span class="draggable"></span>
-					<input type="text" value="Placeholder" onchange="renameFolder(this)" class="form-control folder-name">
-					<div class="folder-control">
-						<div class="entries">0</div>
-						<div class="switch">
-							<input type="checkbox" class="folder-active" value="" role="switch" switch aria-label="..." onchange="toggleFolder(this)">
-						</div>
-						<button class="btn-solid theme-danger btn-icon btn-xs" onclick="removeFolder(this)">
-							<i class="fas fa-times"></i>
-						</button>
-					</div>
-				</summary>
-				<div class="accordion-body"></div>
-			</details>
-		</template>
-		<template id="keyword-template">
-			<div class="keyword card col-3" id="">
-				<div class="card-header">									
-					<span class="draggable"></span>
-					<input type="text" value="Placeholder" onchange="renameKeyword(this)" class="form-control keyword-name">
-					<div class="keyword-control">
-						<div class="switch">
-							<input type="checkbox" class="keyword-active" value="" role="switch" switch aria-label="..." onchange="toggleKeyword(this)">
-						</div>
-						<button class="btn-solid theme-danger btn-icon btn-xs" onclick="removeKeyword(this)">
-							<i class="fas fa-times"></i>
-						</button>
-					</div>
-				</div>
-				<div class="card-body">
-					<span class="tag tag-1" onclick="categorizeKeyword(this, 1)">Category 1</span>
-					<span class="tag tag-2" onclick="categorizeKeyword(this, 2)">Category 2</span>
-					<span class="tag tag-3" onclick="categorizeKeyword(this, 3)">Category 3</span>
-					<span class="tag tag-c" onclick="categorizeKeyword(this, -1)">Curse</span>
-				</div>
-			</div>
-		</template>
-	</main>
-	<footer class="footer mt-auto py-3 bg-1">
-		<div class="container text-center">
-			<div class="fg-2">
-				<button class="btn-solid theme-primary btn-sm" data-bs-toggle="dialog" data-bs-target="#helpDialog"><i class="fas fa-question-circle"></i> How to use <i class="fas fa-question-circle"></i></button>
-				<button class="btn-solid theme-secondary btn-sm" data-bs-toggle="dialog" data-bs-target="#dataNoticeDialog"><i class="fas fa-info-circle"></i> View data notice <i class="fas fa-info-circle"></i></button>
-			</span>
-			<div class="fg-2 mt-2">
-				v0.0.11
-				- Developed by <a href="https://www.furaffinity.net/user/Leniovias" target="_blank">Leniovias</a>
-				- Idea by <a href="https://www.furaffinity.net/user/N1k0" target="_blank">N1k0</a>
-			</span>
-		</div>
-	</footer>
-</body>
+		</footer>
+	</body>
 </html>											

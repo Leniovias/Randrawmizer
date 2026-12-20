@@ -1,6 +1,6 @@
 /* general stuff */
 body {
-	overflow-x: hidden;
+	overflow-x: clip;
 }
 
 body .sidebar-blocker {
@@ -36,6 +36,7 @@ body.loading:before {
 	padding-top: 60px;
 	font-size: 18px;
 	opacity: 0.8;
+	cursor: wait;
 }
 
 body.loading:after {
@@ -53,6 +54,7 @@ body.loading:after {
 	font-size: 80px;
 	opacity: 0.8;
 	content: '\f110';
+	cursor: wait;
 	
 	-webkit-animation-name: spinner;
     animation-name: spinner;
@@ -236,7 +238,7 @@ body.loading:after {
 /* folders */
 
 #keyword-container {
-	overflow: hidden;
+	overflow: clip;
 }
 
 #folders > details {
@@ -257,6 +259,7 @@ body.loading:after {
 	padding: 10px 10px 10px 35px;
 	position: relative;
 	border-radius: 11px;
+	cursor: zoom-in;
 }
 
 #folders > details > summary:before {
@@ -269,6 +272,10 @@ body.loading:after {
 	vertical-align: middle;
     text-align: center;
 	margin-right: 10px;
+}
+
+#folders > details[open] > summary {
+	cursor: zoom-out;
 }
 
 #folders > details[open] > summary:before {
@@ -288,6 +295,18 @@ body.loading:after {
 	vertical-align: middle;
 	font-size: 24px;
 	touch-action: none;
+}
+
+#folders > details > summary input.selectable {
+	font-weight: 900;
+    line-height: 1;
+	position: absolute;
+	left: 12px;
+	top: 10px;
+	width: 18px;
+	bottom: 10px;
+	vertical-align: middle;
+	font-size: 30px;
 }
 
 #folders > #curses {
@@ -357,7 +376,24 @@ body.loading:after {
 }
 
 #folders > details.inactive {
-	opacity: 0.5;
+	opacity: 0.4;
+}
+
+#folders > details .switch input {
+	cursor: pointer !important;
+}
+
+#folders > details .switch:before {
+	content: 'OFF';
+	font-weight: 900;
+    font-size: 7px;
+    color: black;
+    line-height: 1rem;
+    text-align: center;
+}
+
+#folders > details .switch:has(input:checked):before {
+	content: 'ON';
 }
 
 /* keywords */
@@ -440,6 +476,17 @@ body.is-dragging-keyword #folders > details {
 	touch-action: none;
 }
 
+#keyword-container details div.keyword > div.card-header input.selectable {
+	font-weight: 900;
+    line-height: 1;
+	position: absolute;
+	left: 10px;
+	top: 10px;
+	width: 16px;
+	bottom: 10px;
+	vertical-align: middle;
+}
+
 #keyword-container div.keyword input.keyword-name {
 	border: none;
 	margin: -3px 70px -3px 16px;
@@ -507,10 +554,27 @@ body.is-dragging-keyword #folders > details {
 }
 
 #folders > details:not(.inactive) > div.accordion-body > div.keyword.inactive {
-	opacity: 0.5;
+	opacity: 0.4;
 }
 
-/* keyword toolbar */
+/* keyword toolbar & search */
+
+#keyword-toolbar,
+#search-toolbar {
+	border: 1px solid var(--bs-bg-4);
+	background: var(--bs-bg-2);
+	border-radius: 10px;
+}
+
+#keyword-toolbar h4 {
+	color: var(--bs-fg-1);
+}
+
+#keyword-toolbar .row,
+#search-toolbar .row {
+	--bs-gutter-x: 10px;
+    --bs-gutter-y: 10px;
+}
 
 #keyword-container .mode-toggle-container {
 	display: flex;
@@ -552,15 +616,126 @@ body.is-dragging-keyword #folders > details {
 }
 
 #keyword-container .select-mode-controls button {
-	width: calc(50% - 5px);
+	width: calc((100% - 20px) / 3);
 }
 
-#keyword-container #keyword-category-field option:first-child {
+#keyword-container .select-mode-controls button:not(:hover) {
+	border-width: 2px;
+    padding: 5px;
+    background: transparent;
+    color: var(--bs-fg-1);
+}
+
+#keyword-container #keyword-category-field option:not([class*="tag-"]) {
 	background: var(--bs-control-bg);
 }
 
 #keyword-container #keyword-folder-field:disabled {
 	opacity: 0.5;
+}
+
+#keyword-container select.form-control {
+	cursor: pointer;
+}
+
+#keyword-container select.form-control:disabled {
+	cursor: not-allowed;
+}
+
+#keyword-container #search-toolbar #expand-collapse-btn:before {
+	content: 'Expand all';
+}
+#keyword-container:has(details:open) #search-toolbar #expand-collapse-btn:before {
+	content: 'Collapse all';
+}
+
+#keyword-container #search-toolbar #search-clear {
+	position: absolute;
+	right: 7px;
+	top: calc(50% - 1px);
+	font-size: 20px;
+	opacity: 0.6;
+	transform: translateY(-50%);
+	line-height: 26px;
+	
+	transition: opacity linear 0.2s, color linear 0.2s;
+	cursor: pointer;
+}
+
+#keyword-container #search-toolbar #search-clear:hover {
+	color: var(--bs-danger-base);
+	opacity: 1;
+}
+
+#keyword-container #keyword-select-count {
+	font-size: 80%;
+}
+
+#keyword-container #keyword-select-count:before {
+	content: '(';
+}
+
+#keyword-container #keyword-select-count:after {
+	content: ' selected)';
+}
+
+#toolbar-container {
+	padding: .5rem 1rem 0;
+    margin: -0.5rem -1rem 0;
+    border-block-end: var(--bs-border-width) var(--bs-border-style) var(--bs-border-color);
+}
+
+#toolbar-container.pinned {
+	position: sticky;
+    position: -webkit-sticky;
+	top: 0;
+    z-index: 10;
+    background: var(--bs-bg-body);
+    padding-top: .5rem;
+    margin-top: -0.5rem;
+}
+
+#toolbar-container .pin-toolbar {
+	position: absolute;
+	top: -5px;
+	right: -5px;
+	width: 30px;
+	height: 30px;
+	line-height: 25px;
+	padding: 5px 5px 0 0;
+	opacity: 0.5;
+	color: inherit;
+}
+
+#toolbar-container.pinned .pin-toolbar:not(:hover) {
+	color: var(--bs-warning-base);
+}
+
+#toolbar-container.pinned .pin-toolbar:hover {
+	color: var(--bs-danger-base);
+}
+
+#toolbar-container .pin-toolbar:hover {
+	color: var(--bs-success-base);
+}
+
+#toolbar-container.pinned .pin-toolbar,
+#toolbar-container .pin-toolbar:hover {
+	opacity: 1;
+}
+
+#toolbar-container.pinned .pin-toolbar:hover .fa-thumbtack,
+#toolbar-container.pinned .pin-toolbar:not(:hover) .fa-thumbtack-slash,
+#toolbar-container:not(.pinned) .pin-toolbar:not(:hover) .fa-thumbtack,
+#toolbar-container:not(.pinned) .pin-toolbar:hover .fa-thumbtack-slash {
+	display: none;
+}
+
+#toolbar-container.pinned .pin-toolbar .fa-thumbtack {
+	transform: translate(5px, -5px) rotate(45deg);
+}
+#toolbar-container.pinned .pin-toolbar .fa-thumbtack-slash {
+	transform: translate(5px, -5px);
 }
 
 /* generator */
@@ -576,18 +751,32 @@ body.is-dragging-keyword #folders > details {
 }
 
 #generator-content-starter:before {
+	
 }
 
-/* keywords */
-.ui-accordion-content {
-	margin-bottom: 5px;
-}
 
 /* DEVICE ADJUSTMENTS */
 @media(max-width: 1279px) {
-	/* Medium */
+	/* Medium */	
 	#keyword-container div.keyword {
 		width: calc(50% - 14px);
+	}
+	
+	#keyword-container #toolbar-container button,
+	#keyword-container #toolbar-container select,
+	#keyword-container #toolbar-container input[type="text"] {
+		min-height: 32px;
+		max-height: 32px;
+	}
+	
+	#keyword-container #toolbar-container select {
+		padding: 0 12px;
+	}
+
+	#keyword-toolbar .row,
+	#search-toolbar .row {
+		--bs-gutter-x: 7px;
+		--bs-gutter-y: 7px;
 	}
 }
 
