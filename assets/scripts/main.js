@@ -27,7 +27,6 @@ window._randrawmizer = {
 
 // Init global control vars
 let mode = "edit";
-let selected = new Set();
 
 $(function() {
 	console.log("Window loaded.");
@@ -52,7 +51,7 @@ $(function() {
 		// Load saved keywords
 		if(window._randrawmizer.keywords) {
 			window._randrawmizer.keywords.forEach((value, key) => {
-				initKeyword(value);
+				initKeyword(value, true);
 			});
 			
 			// Re-Organize Folders

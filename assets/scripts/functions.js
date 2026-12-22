@@ -3,18 +3,18 @@
 /**************************************************/
 
 function toggleSidebar(elem, toggle_status = "") {
-	const sidebar = $(elem.parentElement);
+	const $sidebar = $(elem.parentElement);
 	if(toggle_status == "on") {
 		$('body').addClass('sidebar-open');
-		sidebar.removeClass('collapsed');
+		$sidebar.removeClass('collapsed');
 	}
 	else if (toggle_status == "off") {
 		$('body').removeClass('sidebar-open');
-		sidebar.addClass('collapsed');
+		$sidebar.addClass('collapsed');
 	}
 	else {
 		$('body').toggleClass('sidebar-open');
-		sidebar.toggleClass('collapsed');
+		$sidebar.toggleClass('collapsed');
 	}
 }
 
@@ -25,7 +25,7 @@ function closeSidebar() {
 
 function getTemplate(id) {
 	const template = document.querySelector(id);
-	return document.importNode(template.content, true);
+	return document.importNode(template.content, true).firstElementChild;
 }
 
 function changeMode(switch_to) {
@@ -40,9 +40,7 @@ function changeMode(switch_to) {
 		$('#search-field-container').toggleClass('xl:col-10', switch_to !== "select").toggleClass('xl:col-6', switch_to === "select");
 		$('#search-field-actions').toggleClass('xl:col-2', switch_to !== "select").toggleClass('xl:col-6', switch_to === "select");
 		
-		$('.selectable').prop('checked', 0);
-		selected.clear();
-		$('#keyword-select-count').text(0);
+		resetSelection();
 		
 		mode = switch_to;
 	}
@@ -54,8 +52,7 @@ function categoryFieldOnChange(elem) {
 	$(elem).toggleClass('tag-1', elem.value === "1")
 		   .toggleClass('tag-2', elem.value === "2")
 		   .toggleClass('tag-3', elem.value === "3")
-		   .toggleClass('tag-c', elem.value === "-1")
-		   .toggleClass('fst-italic', elem.value === "-2");
+		   .toggleClass('tag-c', elem.value === "-1");
 }
 
 /**************************************************/
@@ -237,20 +234,19 @@ function initSettings() {
 
 function initFolder(folder, new_folder = false) {
 	const node = getTemplate("#folder-template");
-	node.querySelector("details").id = "f_"+folder.id;
-	node.querySelector("input.folder-name").value = folder.name;
-	node.querySelector("input.folder-active").checked = folder.active;
+	node.id = "f_"+folder.id;
+	$("input.folder-name", node).val(folder.name);
+	$("input.folder-active", node).prop('checked', folder.active);
 	
-	if(!folder.active) {
-		node.querySelector("details").classList.add("inactive");
-	}
+	// Change display when inactive
+	$(node).toggleClass("inactive", !folder.active);
 	
 	// Add to dropdown
 	$('#keyword-folder-field').append('<option value="'+folder.id+'">'+folder.name+'</option>');
 	
 	// insert
-	const folders = document.querySelector("#folders");
-	folders.insertBefore(node, folders.querySelector("details:last-child"));
+	const folders = $("#folders")[0];
+	folders.insertBefore(node, $("details:last-child", folders)[0]);
 	
 	// Add drag/drop functionality
 	if(new_folder) {
@@ -371,18 +367,20 @@ function toggleFolder(elem) {
 /**************************************************/
 
 function initKeyword(keyword, new_keyword = false) {
-	const node = getTemplate("#keyword-template");
-	node.querySelector(".keyword").id = "k_"+keyword.id;
-	node.querySelector("input.keyword-name").value = keyword.name;
-	node.querySelector("input.keyword-active").checked = keyword.active;
+	const node = (new_keyword
+		? getTemplate("#keyword-template")
+		: document.getElementById("k_"+keyword.id));
+	node.id = "k_"+keyword.id;
+	$("input.keyword-name", node).val(keyword.name);
+	$("input.keyword-active", node).prop('checked', keyword.active);
 	
-	if(!keyword.active) {
-		node.querySelector(".keyword").classList.add("inactive");
-	}
+	// Change display when inactive
+	$(node).toggleClass("inactive", !keyword.active);
 	
 	// Set category
 	let category = (keyword.category === -1 ? "c" : keyword.category);
-	node.querySelector(".tag-"+category).classList.add("tag-active");
+	$(".tag", node).removeClass("tag-active");
+	$(".tag-"+category, node).addClass("tag-active");
 	
 	// Add to folder
 	const $keyword_folder = $(getKeywordFolderId(keyword.category, keyword.folder));
@@ -779,35 +777,205 @@ function expandOrCollapse(expand = null) {
 /****************** MASS ACTIONS ******************/
 /**************************************************/
 
+function getSelection() {
+	return $('.keyword:has(.selectable:checked)');
+}
+
+function resetSelection() {
+	$('.selectable').prop('checked', 0);
+	$('#keyword-select-count').text(0);
+}
+
 function selectFolder(elem) {
 	const folder_elem = $(elem).closest('details')[0];
 	const folder_keywords = getKeywordsByFolderName(folder_elem.id);
 	
 	if(elem.checked) {
-		selected = selected.union(folder_keywords);
+		// Update keywords within folder
 		$('.selectable', $(folder_elem)).prop('checked', true);
 	}
 	else {
-		selected = selected.difference(folder_keywords);
+		// Update keywords within folder
 		$('.selectable', $(folder_elem)).prop('checked', false);
 	}
 	
-	$('#keyword-select-count').text(selected.size);
+	// Update text
+	$('#keyword-select-count').text(getSelection().length);
 }
 
 function selectKeyword(elem) {
 	const keyword_elem = $(elem).closest('.keyword')[0];
 	const keyword_id = parseInt(keyword_elem.id.substring(2));
 	
-	if(elem.checked) {
-		selected.add(keyword_id);
-	}
-	else {
-		selected.delete(keyword_id);
+	if(!elem.checked) {
+		// Update folder
 		$('summary .selectable', $(keyword_elem).closest('details')).prop('checked', false);
 	}
 	
-	$('#keyword-select-count').text(selected.size);
+	// Update text
+	$('#keyword-select-count').text(getSelection().length);
+}
+
+function selectVisible() {
+	const visible = $(".keyword:not(.hide)");
+	const ids = visible.map((_, el) => parseInt(el.id.replace(/^k_/, "")));
+	
+	// Update checkboxes
+	$(".selectable", visible).prop('checked', 1);
+	$("details.accordion-item:has(.keyword):not(:has(.keyword:has(.selectable:not(:checked)))) > summary .selectable").prop('checked', 1);
+	
+	// Update text
+	$('#keyword-select-count').text(getSelection().length);
+}
+
+function clearVisible() {
+	const visible = $(".keyword:not(.hide)");
+	const ids = visible.map((_, el) => parseInt(el.id.replace(/^k_/, "")));
+	
+	// Update checkboxes
+	$(".selectable", visible).prop('checked', 0);
+	$("details.accordion-item:has(.keyword:has(.selectable:not(:checked))) > summary .selectable").prop('checked', 0);
+	$("details.accordion-item:not(:has(.keyword)) > summary .selectable").prop('checked', 0);
+	
+	// Update text
+	$('#keyword-select-count').text(getSelection().length);
+}
+
+function editSelectedKeywords() {
+	let $selection = getSelection();
+	if($selection.length > 0) {
+		const category_action = parseInt($('#keyword-category-field').val());
+		const folder_action = parseInt($('#keyword-folder-field').val());
+		const status_action = parseInt($('#keyword-status-field').val());
+		
+		let changes_strings = [];
+		
+		if(category_action === -2 && folder_action === -2 && status_action === -2) {
+			alert("Nothing to change selected!");
+			return;
+		}
+		
+		/* -- Check which changes will be made -- */
+		// Category changes
+		let category_changes = 0;
+		if(category_action !== -2) {
+			let cat_tag = category_action;
+			if(category_action === -1) {
+				cat_tag = "c";
+			}
+			
+			category_changes = $(".tag-active:not(.tag-"+cat_tag+")", $selection).length;
+			changes_strings.push(category_changes+" keywords with CATEGORY changes");
+		}
+		
+		// Folder changes
+		let folder_changes = 0;
+		if(folder_action !== -2 && category_action !== -1) {
+			let folder = getKeywordFolderId(category_action, folder_action);
+			folder_changes = $("details.accordion-item:not("+folder+") .keyword:not(:has(.selectable:not(:checked)))").length;
+			
+			if(category_action !== -1) {
+				changes_strings.push(folder_changes+" keywords with FOLDER changes");
+			}
+		}
+		
+		// Status changes
+		let status_changes = 0;
+		if(status_action !== -2) {
+			let status_string = (status_action === 1 ? ":not(:checked)" : ":checked");
+			status_changes = $(".keyword-active"+status_string, $selection).length;
+			
+			changes_strings.push(status_changes+" keywords with STATUS changes");
+		}
+		
+		if(category_changes + folder_changes + status_changes === 0) {
+			alert("No changes detected!");
+			return;
+		}
+		
+		// Start processing (After confirmation)
+		if(confirm("Are you sure you want to edit "+$selection.length+" keyword(s)?\n\n"
+			+ "The following changes will be made:\n"+changes_strings.join("\n"))) {
+			let affected_folders = new Set();
+			$.each($selection, (ix, keyword_elem) => {
+				let keyword_id = parseInt(keyword_elem.id.substring(2));
+				let keyword = window._randrawmizer.keywords.get(keyword_id);
+			
+				// Remove from old folder preemptively
+				removeKeywordFromFolder(keyword.id, keyword.category, keyword.folder);
+				
+				// apply changes
+				if(category_action !== -2) {
+					keyword.category = category_action;
+				}
+				if(folder_action !== -2) {
+					keyword.folder = (category_action === -1 ? 0 : folder_action);
+				}
+				if(status_action !== -2) {
+					keyword.active = status_action;
+				}
+				
+				// Manage folder
+				addKeywordToFolder(keyword.id, keyword.category, keyword.folder);
+				affected_folders.add(getKeywordFolderId(keyword.category, keyword.folder));
+			
+				// reinitialize keyword
+				initKeyword(keyword);
+			});
+			
+			// Reset Selected & update folders
+			$("details.accordion-item:not(:has(.keyword)) > summary .selectable").prop('checked', 0);
+			$("details.accordion-item:has(.keyword):not(:has(.keyword:has(.selectable:not(:checked)))) > summary .selectable").prop('checked', 1);
+			
+			saveBrowserData();
+		}
+	}
+}
+
+function cloneSelectedKeywords() {
+	let $selection = getSelection();
+	if($selection.length > 0 && confirm("Are you sure you want to clone "+$selection.length+" keyword(s)?\n\n"
+		+ "The cloned keywords will be marked with [copy]")) {
+		let affected_folders = new Set();
+		$.each($selection, (ix, keyword_elem) => {
+			let keyword_id = parseInt(keyword_elem.id.substring(2));
+		
+			// Clone
+			let clone = structuredClone(window._randrawmizer.keywords.get(keyword_id));
+			clone.id = window._randrawmizer.settings.ids.keywords++;
+			clone.name = clone.name + " [copy]";
+			
+			// Manage data & folder
+			window._randrawmizer.keywords.set(clone.id, clone);
+			addKeywordToFolder(clone.id, clone.category, clone.folder);
+			affected_folders.add(getKeywordFolderId(clone.category, clone.folder));
+			
+			initKeyword(clone, true);
+		});
+		
+		// Update folders
+		affected_folders.forEach((val) => {
+			organizeFolder($(val));
+		});
+		$("details.accordion-item:has(.keyword:not(:has(.selectable:not(:checked)))) > summary .selectable").prop('checked', 0);
+		
+		saveBrowserData();
+	}
+}
+
+function removeSelectedKeywords() {
+	let $selection = getSelection();
+	if($selection.length > 0 && confirm("Are you sure you want to delete "+$selection.length+" keyword(s)?\n\n"
+		+ "-- This cannot be undone! --")) {
+		$.each($selection, (ix, keyword_elem) => {
+			removeKeyword($(keyword_elem)[0], true, true);
+		});
+		
+		// Reset Selection
+		resetSelection();
+		
+		saveBrowserData();
+	}
 }
 
 /**************************************************/

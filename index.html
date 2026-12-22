@@ -4,7 +4,7 @@
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 		<title>RanDRAWmizer</title>
-		<link rel="stylesheet" href="assets/style.css?v=0.0.12">
+		<link rel="stylesheet" href="assets/style.css?v=0.1.0">
 		<link rel="icon" type="image/x-icon" href="images/icon.png">
 		<link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
 		<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
@@ -14,8 +14,8 @@
 		<script src="https://cdn.jsdelivr.net/npm/jquery-ui@1.14.2/dist/jquery-ui.min.js"></script>
 		<script src="https://cdn.jsdelivr.net/npm/@rwap/jquery-ui-touch-punch@1.1.5/jquery.ui.touch-punch.min.js"></script>
 		<!-- page scripts -->
-		<script src="assets/scripts/functions.js?v=0.0.12"></script>
-		<script src="assets/scripts/main.js?v=0.0.12"></script>
+		<script src="assets/scripts/functions.js?v=0.1.0"></script>
+		<script src="assets/scripts/main.js?v=0.1.0"></script>
 	</head>
 	<body class="d-flex flex-column h-100 loading">
 		<div class="sidebar-blocker"></div>
@@ -172,9 +172,6 @@
 						<h1 class="fg-emphasis-inverse">
 							Keywords
 						</h1>
-						<div class="mb-5">
-							TODO: Mass Select, Mass Action
-						</div>
 						<div id="toolbar-container">
 							<div class="mb-3 p-3 position-relative" id="keyword-toolbar">
 								<h4 class="mb-4">
@@ -197,7 +194,7 @@
 											<button type="button" class="btn-solid theme-warning text-nowrap" onclick="editSelectedKeywords()">
 												<i class="fas fa-pencil"></i> Edit
 											</button>
-											<button type="button" class="btn-solid theme-success text-nowrap" onclick="duplicateSelectedKeywords()">
+											<button type="button" class="btn-solid theme-success text-nowrap" onclick="cloneSelectedKeywords()">
 												<i class="fas fa-copy"></i> Clone
 											</button>
 											<button type="button" class="btn-solid theme-danger text-nowrap" onclick="removeSelectedKeywords()">
@@ -266,10 +263,10 @@
 									<div id="search-field-actions" class="xl:col-2">
 										<div class="row">
 											<div class="col show-mode-select">
-											Select visible
+												<button type="button" class="btn-solid theme-secondary text-nowrap w-100" onclick="selectVisible()">Select visible</button>
 											</div>
 											<div class="col show-mode-select">
-											Clear visible
+												<button type="button" class="btn-solid theme-secondary text-nowrap w-100" onclick="clearVisible()">Clear visible</button>
 											</div>
 											<div class="col">
 												<button id="expand-collapse-btn" type="button" class="btn-solid theme-secondary text-nowrap w-100" onclick="expandOrCollapse()"></button>
@@ -392,7 +389,7 @@
 							<div class="switch">
 								<input type="checkbox" class="folder-active" value="" role="switch" switch aria-label="..." onchange="toggleFolder(this)">
 							</div>
-							<button class="btn-solid theme-danger btn-icon btn-xs" onclick="removeFolder(this)">
+							<button class="btn-solid theme-danger btn-icon btn-xs remove-btn" onclick="removeFolder(this)">
 								<i class="fas fa-times"></i>
 							</button>
 						</div>
@@ -410,7 +407,7 @@
 							<div class="switch">
 								<input type="checkbox" class="keyword-active" value="" role="switch" switch aria-label="..." onchange="toggleKeyword(this)">
 							</div>
-							<button class="btn-solid theme-danger btn-icon btn-xs" onclick="removeKeyword(this)">
+							<button class="btn-solid theme-danger btn-icon btn-xs remove-btn" onclick="removeKeyword(this)">
 								<i class="fas fa-times"></i>
 							</button>
 						</div>
@@ -431,7 +428,7 @@
 					<button id="data-btn" class="btn-solid theme-secondary btn-sm" data-bs-toggle="dialog" data-bs-target="#dataNoticeDialog"><i class="fas fa-info-circle"></i> View data notice <i class="fas fa-info-circle"></i></button>
 				</span>
 				<div class="fg-2 mt-2">
-					v0.0.12
+					v0.1.0
 					- Developed by <a href="https://www.furaffinity.net/user/Leniovias" target="_blank">Leniovias</a>
 					- Idea by <a href="https://www.furaffinity.net/user/N1k0" target="_blank">N1k0</a>
 				</span>
