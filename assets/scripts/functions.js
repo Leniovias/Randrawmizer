@@ -50,9 +50,9 @@ function categoryFieldOnChange(elem) {
 	$('#keyword-folder-field').prop('disabled', (elem.value === "-1"));
 	
 	$(elem).toggleClass('tag-1', elem.value === "1")
-		   .toggleClass('tag-2', elem.value === "2")
-		   .toggleClass('tag-3', elem.value === "3")
-		   .toggleClass('tag-c', elem.value === "-1");
+	.toggleClass('tag-2', elem.value === "2")
+	.toggleClass('tag-3', elem.value === "3")
+	.toggleClass('tag-c', elem.value === "-1");
 }
 
 /**************************************************/
@@ -122,23 +122,34 @@ function saveBrowserData() {
 	@var obj Data object
 */
 function clearData() {
-	localStorage.removeItem("randrawmizer");
-	window.location.reload();
+	if(confirm("----- DANGER -----\n\n"
+		+ "This will remove all your saved data on this site!\n\n"+
+		"Are you sure you want to continue?")) {
+		if(confirm("!!! FINAL WARNING !!!\n\n"
+			+"If you have not exported your data, it will be lost!\n\n"
+			+"THIS CANNOT BE UNDONE!\n\n"
+			+"Do you really wish to continue?")) {
+			localStorage.removeItem("randrawmizer");
+			window.location.reload();
+		}
+	}
 }
 
 /**
 	Check if data Usage is within limits and updates data progress bar
 	@return true if within limit, false if not.
 */
-function checkDataUsage() {
+function checkDataUsage(data = null) {
 	const max = 3145728;
-	const usage = byteLength(JSON.stringify(window._randrawmizer, serializeValue));
+	const usage = byteLength(JSON.stringify(data ?? window._randrawmizer, serializeValue));
 	let percent = 1.0 * usage / max;
 	let displaypercent = Math.min(percent, 1) * 100;
 	
-	$('#dataUsage').attr('aria-valuenow', displaypercent);
-	$('#dataUsage .progress-bar').css('width', displaypercent+"%");
-	$('#dataUsage .progress-bar').text(Math.round(displaypercent)+"%");
+	if(data === null) {
+		$('#dataUsage').attr('aria-valuenow', displaypercent);
+		$('#dataUsage .progress-bar').css('width', displaypercent+"%");
+		$('#dataUsage .progress-bar').text(Math.round(displaypercent)+"%");
+	}
 	
 	if(usage > max) {
 		return false;
@@ -147,23 +158,151 @@ function checkDataUsage() {
 	return true;
 }
 
+function getFileHash(data) {
+	const str = JSON.stringify(data, serializeValue);
+	
+	let hash = 0x811c9dc5;
+	for (let i = 0; i < str.length; i++) {
+		hash ^= str.charCodeAt(i);
+		hash = Math.imul(hash, 0x01000193);
+	}
+	return (hash >>> 0).toString(16).padStart(8, '0');
+}
+
 /**
 	Import data from file, then reload
 */
-function importData() {
+async function importData() {
 	verified = false;
-	let backup = window._randrawmizer;
+	const backup = structuredClone(window._randrawmizer);
 	
-	// TODO
+	const import_settings = $('#import_settings')[0].checked;
+	const import_keywords = $('#import_keywords')[0].checked;
+	const import_todos = $('#import_todos')[0].checked;
+	
+	// Check if import is possible
+	if(!import_settings && !import_keywords && !import_todos) {
+		alert("Import failed: Nothing selected to be imported!");
+		return;
+	}
+	
+	const file = $('#import_file')[0].files?.[0];
+	if (!file) {
+		alert("Import failed: No file selected!");
+		return;
+	}
+	
+	try {
+		const data_raw = await file.text();
+		const data = JSON.parse(data_raw, unserializeValue);
+		const hash = data.hash ?? "";
+		delete data.hash;
+		
+		if (!data || typeof data !== 'object') {
+			throw new Error('Invalid file format');
+		}
+		
+		if(!checkDataUsage(data_raw)) {
+			throw new Error('File size too large');
+		}
+		
+		if(hash !== getFileHash(data)) {
+			throw new Error('Hash could not be validated; File has been changed');
+		}
+		
+		// So far, so good
+		verified = true;
+		
+		// Step 1: Settings
+		if(import_settings) {
+			if(!import_keywords) {
+				delete data.settings.ids.folders;
+				delete data.settings.ids.keywords;
+			}
+			if(!import_todos) {
+				delete data.settings.ids.todos;				
+			}
+			
+			window._randrawmizer.settings = data.settings;
+		}
+		
+		// Step 2: Keywords
+		if(import_keywords) {
+			window._randrawmizer.folders = data.folders;
+			window._randrawmizer.keywords = data.keywords;
+			window._randrawmizer.nofolder_keywords = data.nofolder_keywords;
+			window._randrawmizer.curse_keywords = data.curse_keywords;
+			window._randrawmizer.folder_sort_order = data.folder_sort_order;
+		}
+		
+		// Step 3: To-Do List
+		if(import_todos) {
+			window._randrawmizer.todos = data.todos;
+		}
+	}
+	catch (err) {
+		if(err.message.includes("is not valid JSON")) {
+			alert("Import failed: Invalid data");
+		}
+		else {
+			alert("Import failed: "+err.message);
+		}
+		window._randrawmizer = backup;
+		return;
+	}
 	
 	if(verified) {
 		saveBrowserData();
 		window.location.reload();
 	}
 	else {
-		alert('Import failed: Data could not be verified.');
+		alert('Import failed: Data could not be verified');
 		window._randrawmizer = backup;
 	}
+}
+
+/**
+	Export data to file
+*/
+async function exportData() {
+	const to_export = structuredClone(window._randrawmizer);
+	to_export.hash = getFileHash(to_export)
+	const data = JSON.stringify(to_export, serializeValue);
+	const filename = 'RanDRAWmizer_data_'+(new Date(new Date().toString().split('GMT')[0]+' UTC').toISOString().split('.')[0])+'.json';
+	
+	// Try browser dialog first
+	if ('showSaveFilePicker' in window) {
+		try {
+			const handle = await window.showSaveFilePicker({
+				id: "RanDRAWmizer",
+				suggestedName: filename,
+				types: [{
+					accept: { 'application/json': ['.json'] },
+				}],
+			});
+			
+			const writable = await handle.createWritable();
+			await writable.write(data);
+			await writable.close();
+			return;
+		}
+		catch (err) {
+			if (err?.name === 'AbortError') return;
+		}
+	}
+	
+	// Fallback: Just download
+	const blob = new Blob([data], { type: 'application/json;charset=utf-8' });
+	const url = URL.createObjectURL(blob);
+	
+	const link = document.createElement('a');
+	link.href = url;
+	link.download = filename;
+	document.body.appendChild(link);
+	link.click();
+	link.remove();
+	
+	setTimeout(() => URL.revokeObjectURL(url), 500);
 }
 
 /**************************************************/
@@ -212,20 +351,6 @@ function handleSetting(elem) {
 	window._randrawmizer.settings[settings_id] = value;
 	
 	// Additional handling required?
-}
-
-/**
-	Initialize settings
-*/
-function initSettings() {
-	const settings = window._randrawmizer.settings;
-	
-	settings.forEach((key, value) => {
-		let elem = $('#'+key)[0];
-		
-		let type = elem.type;
-		
-	});
 }
 
 /**************************************************/
@@ -367,12 +492,20 @@ function toggleFolder(elem) {
 /**************************************************/
 
 function initKeyword(keyword, new_keyword = false) {
+	const category_settings = window._randrawmizer.settings.categories;
 	const node = (new_keyword
 		? getTemplate("#keyword-template")
-		: document.getElementById("k_"+keyword.id));
+	: document.getElementById("k_"+keyword.id));
 	node.id = "k_"+keyword.id;
 	$("input.keyword-name", node).val(keyword.name);
 	$("input.keyword-active", node).prop('checked', keyword.active);
+	
+	// Set category names
+	if(new_keyword) {
+		$('.cat-1-name', node).text(category_settings.cat1);
+		$('.cat-2-name', node).text(category_settings.cat2);
+		$('.cat-3-name', node).text(category_settings.cat3);
+	}
 	
 	// Change display when inactive
 	$(node).toggleClass("inactive", !keyword.active);
@@ -458,7 +591,7 @@ function removeKeyword(elem, skip_confirm = false, skip_save = false) {
 		
 		if(!skip_save) {
 			organizeFolder($(folder));
-		
+			
 			saveBrowserData();
 		}
 		
@@ -495,7 +628,7 @@ function renameKeyword(elem) {
 	}
 	else {
 		keyword.name = elem.value;
-	
+		
 		organizeFolder($(getKeywordFolderId(keyword.category, keyword.folder)));
 		
 		saveBrowserData();
@@ -527,7 +660,7 @@ function categorizeKeyword(elem, category, skip_save = false) {
 			let new_folder_id = getKeywordFolderId(category, 0);
 			$('.accordion-body', new_folder_id)[0].append(keyword_elem);
 			organizeFolder($(new_folder_id));
-		
+			
 			// Data
 			removeKeywordFromFolder(keyword_id, keyword.category, keyword.folder);
 			addKeywordToFolder(keyword_id, category, 0);
@@ -704,7 +837,7 @@ function organizeFolder($folder_elem, open_folder = false) {
 		const sorted = $keywords.get().sort((a, b) => {
 			const nameA = $(a).find("input.keyword-name").val() || "";
 			const nameB = $(b).find("input.keyword-name").val() || "";
-
+			
 			return nameA.trim().localeCompare(nameB.trim(), undefined, {
 				sensitivity: "base",
 				numeric: true
@@ -737,21 +870,21 @@ function filterKeywords() {
 	const filter_val = String($("#search-field").val() ?? "").trim().toLowerCase();
 	const $folders = $("#folders details.accordion-item");
 	const $keywords = $folders.find(".keyword");
-
+	
 	if (filter_val === "") {
 		$keywords.removeClass("hide");
 		return;
 	}
-
+	
 	const $matches = $keywords.filter(function () {
 		const input = this.querySelector("input.keyword-name");
 		const val = input ? input.value : "";
 		return val.toLowerCase().includes(filter_val);
 	});
-
+	
 	$keywords.addClass("hide");
 	$matches.removeClass("hide");
-
+	
 	const $matchedFolders = $matches.closest("details.accordion-item");
 	$folders.not($matchedFolders).prop("open", false);
 	$matchedFolders.prop("open", true);
@@ -895,39 +1028,39 @@ function editSelectedKeywords() {
 		
 		// Start processing (After confirmation)
 		if(confirm("Are you sure you want to edit "+$selection.length+" keyword(s)?\n\n"
-			+ "The following changes will be made:\n"+changes_strings.join("\n"))) {
-			let affected_folders = new Set();
-			$.each($selection, (ix, keyword_elem) => {
-				let keyword_id = parseInt(keyword_elem.id.substring(2));
-				let keyword = window._randrawmizer.keywords.get(keyword_id);
+		+ "The following changes will be made:\n"+changes_strings.join("\n"))) {
+		let affected_folders = new Set();
+		$.each($selection, (ix, keyword_elem) => {
+			let keyword_id = parseInt(keyword_elem.id.substring(2));
+			let keyword = window._randrawmizer.keywords.get(keyword_id);
 			
-				// Remove from old folder preemptively
-				removeKeywordFromFolder(keyword.id, keyword.category, keyword.folder);
-				
-				// apply changes
-				if(category_action !== -2) {
-					keyword.category = category_action;
-				}
-				if(folder_action !== -2) {
-					keyword.folder = (category_action === -1 ? 0 : folder_action);
-				}
-				if(status_action !== -2) {
-					keyword.active = status_action;
-				}
-				
-				// Manage folder
-				addKeywordToFolder(keyword.id, keyword.category, keyword.folder);
-				affected_folders.add(getKeywordFolderId(keyword.category, keyword.folder));
+			// Remove from old folder preemptively
+			removeKeywordFromFolder(keyword.id, keyword.category, keyword.folder);
 			
-				// reinitialize keyword
-				initKeyword(keyword);
-			});
+			// apply changes
+			if(category_action !== -2) {
+				keyword.category = category_action;
+			}
+			if(folder_action !== -2) {
+				keyword.folder = (category_action === -1 ? 0 : folder_action);
+			}
+			if(status_action !== -2) {
+				keyword.active = status_action;
+			}
 			
-			// Reset Selected & update folders
-			$("details.accordion-item:not(:has(.keyword)) > summary .selectable").prop('checked', 0);
-			$("details.accordion-item:has(.keyword):not(:has(.keyword:has(.selectable:not(:checked)))) > summary .selectable").prop('checked', 1);
+			// Manage folder
+			addKeywordToFolder(keyword.id, keyword.category, keyword.folder);
+			affected_folders.add(getKeywordFolderId(keyword.category, keyword.folder));
 			
-			saveBrowserData();
+			// reinitialize keyword
+			initKeyword(keyword);
+		});
+		
+		// Reset Selected & update folders
+		$("details.accordion-item:not(:has(.keyword)) > summary .selectable").prop('checked', 0);
+		$("details.accordion-item:has(.keyword):not(:has(.keyword:has(.selectable:not(:checked)))) > summary .selectable").prop('checked', 1);
+		
+		saveBrowserData();
 		}
 	}
 }
@@ -935,47 +1068,153 @@ function editSelectedKeywords() {
 function cloneSelectedKeywords() {
 	let $selection = getSelection();
 	if($selection.length > 0 && confirm("Are you sure you want to clone "+$selection.length+" keyword(s)?\n\n"
-		+ "The cloned keywords will be marked with [copy]")) {
-		let affected_folders = new Set();
-		$.each($selection, (ix, keyword_elem) => {
-			let keyword_id = parseInt(keyword_elem.id.substring(2));
+	+ "The cloned keywords will be marked with [copy]")) {
+	let affected_folders = new Set();
+	$.each($selection, (ix, keyword_elem) => {
+		let keyword_id = parseInt(keyword_elem.id.substring(2));
 		
-			// Clone
-			let clone = structuredClone(window._randrawmizer.keywords.get(keyword_id));
-			clone.id = window._randrawmizer.settings.ids.keywords++;
-			clone.name = clone.name + " [copy]";
-			
-			// Manage data & folder
-			window._randrawmizer.keywords.set(clone.id, clone);
-			addKeywordToFolder(clone.id, clone.category, clone.folder);
-			affected_folders.add(getKeywordFolderId(clone.category, clone.folder));
-			
-			initKeyword(clone, true);
-		});
+		// Clone
+		let clone = structuredClone(window._randrawmizer.keywords.get(keyword_id));
+		clone.id = window._randrawmizer.settings.ids.keywords++;
+		clone.name = clone.name + " [copy]";
 		
-		// Update folders
-		affected_folders.forEach((val) => {
-			organizeFolder($(val));
-		});
-		$("details.accordion-item:has(.keyword:not(:has(.selectable:not(:checked)))) > summary .selectable").prop('checked', 0);
+		// Manage data & folder
+		window._randrawmizer.keywords.set(clone.id, clone);
+		addKeywordToFolder(clone.id, clone.category, clone.folder);
+		affected_folders.add(getKeywordFolderId(clone.category, clone.folder));
 		
-		saveBrowserData();
+		initKeyword(clone, true);
+	});
+	
+	// Update folders
+	affected_folders.forEach((val) => {
+		organizeFolder($(val));
+	});
+	$("details.accordion-item:has(.keyword:not(:has(.selectable:not(:checked)))) > summary .selectable").prop('checked', 0);
+	
+	saveBrowserData();
 	}
 }
 
 function removeSelectedKeywords() {
 	let $selection = getSelection();
 	if($selection.length > 0 && confirm("Are you sure you want to delete "+$selection.length+" keyword(s)?\n\n"
-		+ "-- This cannot be undone! --")) {
-		$.each($selection, (ix, keyword_elem) => {
-			removeKeyword($(keyword_elem)[0], true, true);
-		});
-		
-		// Reset Selection
-		resetSelection();
-		
-		saveBrowserData();
+	+ "-- This cannot be undone! --")) {
+	$.each($selection, (ix, keyword_elem) => {
+		removeKeyword($(keyword_elem)[0], true, true);
+	});
+	
+	// Reset Selection
+	resetSelection();
+	
+	saveBrowserData();
 	}
+}
+
+/**************************************************/
+/******************** SETTINGS ********************/
+/**************************************************/
+
+function initSettings() {
+	const settings = window._randrawmizer.settings;
+	
+	// Site settings init
+	
+	
+	// Category settings init
+	$('#category-1-name').val(settings.categories.cat1 ?? "Category 1");
+	$('#category-2-name').val(settings.categories.cat2 ?? "Category 2");
+	$('#category-3-name').val(settings.categories.cat3 ?? "Category 3");
+	$('.cat-1-name').text(settings.categories.cat1 ?? "Category 1");
+	$('.cat-2-name').text(settings.categories.cat2 ?? "Category 2");
+	$('.cat-3-name').text(settings.categories.cat3 ?? "Category 3");
+	
+	// Randomizer Settings init
+	// Toggles
+	$('#pick-mode').prop('checked', settings.randomizer.pickMode ?? 1);
+	$('#allow-reroll').prop('checked', settings.randomizer.allowReroll ?? 1);
+	$('#use-curses').prop('checked', settings.randomizer.useCurses ?? 1);
+	$('#allow-individual-lock').prop('checked', settings.randomizer.allowIndividualLock ?? 1);
+	$('#use-curses, #allow-individual-lock').prop('disabled', !(settings.randomizer.allowReroll ?? 1));
+	
+	// Sliders
+	$('#num-cat-1').val(settings.randomizer.numCat1 ?? 1);
+	$('#num-cat-2').val(settings.randomizer.numCat2 ?? 1);
+	$('#num-cat-3').val(settings.randomizer.numCat3 ?? 1);
+	$('#num-cat-c').val(settings.randomizer.numCatC ?? 0);
+	$('#num-cat-1').closest(".form-range").css("--bs-range-fill", ((settings.randomizer.numCat1 ?? 1) / 5.0));
+	$('#num-cat-2').closest(".form-range").css("--bs-range-fill", ((settings.randomizer.numCat2 ?? 1) / 5.0));
+	$('#num-cat-3').closest(".form-range").css("--bs-range-fill", ((settings.randomizer.numCat3 ?? 1) / 5.0));
+	$('#num-cat-c').closest(".form-range").css("--bs-range-fill", ((settings.randomizer.numCatC ?? 1) / 5.0));
+	$('#num-cat-1 + .tooltip .tooltip-inner').text(settings.randomizer.numCat1 ?? 1);
+	$('#num-cat-2 + .tooltip .tooltip-inner').text(settings.randomizer.numCat2 ?? 1);
+	$('#num-cat-3 + .tooltip .tooltip-inner').text(settings.randomizer.numCat3 ?? 1);
+	$('#num-cat-c + .tooltip .tooltip-inner').text(settings.randomizer.numCatC ?? 1);
+}
+
+function toggleSetting(elem, setting_category, setting_name) {
+	const settings = window._randrawmizer.settings;
+	
+	settings[setting_category][setting_name] = (elem.checked ? 1 : 0);
+	
+	if(setting_name === "allowReroll") {
+		$('#use-curses, #allow-individual-lock').prop('disabled', !elem.checked);
+	}
+	
+	saveBrowserData();
+}
+
+function changeCategoryName(elem, category) {
+	const new_name = elem.value.trim();
+	const category_settings = window._randrawmizer.settings.categories;
+	let to_change = "cat"+category;
+	
+	// Check if empty
+	if(new_name === "") {
+		alert("Error: Category name cannot be empty!");
+		elem.value = settings[to_change];
+		return;
+	}
+	
+	// Check for duplicate
+	let check_1 = "cat" + ((category) % 3 + 1);
+	let check_2 = "cat" + ((category + 1) % 3 + 1);
+	if(new_name === category_settings[check_1] || new_name === category_settings[check_2]) {
+		alert("Error: Category name already in use!");
+		elem.value = category_settings[to_change];
+		return;
+	}
+	
+	// Execute and save
+	category_settings[to_change] = new_name;
+	elem.value = new_name;
+	$('.cat-'+category+'-name').text(new_name);
+	
+	saveBrowserData();
+}
+
+function setNumPicked(elem, category) {
+	const randomizer_settings = window._randrawmizer.settings.randomizer;
+	const new_num = parseInt(elem.value);
+	
+	let to_change = "numCat"+(category === -1 ? "C" : category);
+	
+	// Check if valid
+	if(category > 0) {
+		let check_1 = "numCat" + ((category) % 3 + 1);
+		let check_2 = "numCat" + ((category + 1) % 3 + 1);
+		
+		if((randomizer_settings[check_1] ?? 1) + (randomizer_settings[check_2] ?? 1) + new_num === 0) {
+			alert('Error: Need at least one non-curse category with at least one pick');
+			elem.value = (randomizer_settings[to_change] ?? 1);
+			return;
+		}
+	}
+	
+	// Save
+	randomizer_settings[to_change] = new_num;
+	
+	saveBrowserData();
 }
 
 /**************************************************/

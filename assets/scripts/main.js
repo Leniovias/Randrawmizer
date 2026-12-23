@@ -6,10 +6,17 @@ window._randrawmizer = {
 			cat3: "Category 3"
 		},
 		site: {
-		
+			
 		},
 		randomizer: {
-			
+			pickMode: 1,
+			allowReroll: 1,
+			useCurses: 1,
+			allowIndividualLock: 1,
+			numCat1: 1,
+			numCat2: 1,
+			numCat3: 1,
+			numCatC: 0
 		},
 		ids: {
 			folders: 1,
@@ -37,7 +44,7 @@ $(function() {
 	if(window._randrawmizer) {
 		// Load settings
 		if(window._randrawmizer.settings) {
-		
+			initSettings();
 		}
 
 		// Load saved folders
@@ -46,7 +53,6 @@ $(function() {
 				initFolder(window._randrawmizer.folders.get(id));
 			});
 		}
-		
 		
 		// Load saved keywords
 		if(window._randrawmizer.keywords) {
@@ -64,7 +70,6 @@ $(function() {
 			// Calculate category numbers
 			recountCategories();
 		}
-
 
 		// Load todo list
 		if(window._randrawmizer.keywords) {
@@ -85,8 +90,6 @@ $(function() {
       });
 
 	makeKeywordsSortable($(".accordion-item:not(#curses)"));
-	
-	// Initialize events
 	
 	// sidebar closer
 	$('.sidebar-blocker').on('click', function() {

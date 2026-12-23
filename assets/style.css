@@ -23,6 +23,7 @@ main {
 	display: none !important;
 }
 
+
 /* loading screen */
 body.loading:before {
 	content: 'Loading...';
@@ -78,6 +79,7 @@ body.loading:after {
 		transform: rotate(1turn);
 	}	
 }
+
 
 /* sidebar */
 .sidebar {
@@ -173,21 +175,68 @@ body.loading:after {
 }
 
 .btn-toggle-nav a,
-.btn-toggle-nav span {
+.btn-toggle-nav li > span {
 	padding: .1875rem .5rem;
 	margin-top: .125rem;
 	margin-left: 1.25rem;
 }
 .btn-toggle-nav a:hover,
 .btn-toggle-nav a:focus,
-.btn-toggle-nav span:hover,
-.btn-toggle-nav span:focus {
+.btn-toggle-nav span:first-child:hover,
+.btn-toggle-nav span:first-child:focus {
 	background-color: var(--bs-bg-3);
 }
 
 .scrollarea {
 	overflow-y: auto;
 }
+
+
+/* settings */
+#settings-list .switch-container {
+	height: 28px;
+	padding: 2px 0;
+	width: 100%;
+}
+
+#settings-list .switch-description {
+	display: inline-block;
+	height: 20px;
+	margin: 2px;
+	padding: 2px;
+	vertical-align: top;
+    line-height: 16px;
+}
+
+#settings-list input[type="text"] {
+	margin-top: 3px;
+}
+
+#settings-list li > span.form-range-label-container {
+	margin-top: 0;
+	padding-top: 0;
+}
+#settings-list .form-range .form-range-bubble {
+	top: 0;
+}
+
+#settings-list .form-range .form-range-bubble .tooltip-arrow {
+	display: none;
+}
+
+#settings-list .form-range .form-range-bubble .tooltip-inner {
+	background: none;
+	padding: 0;
+    color: var(--bs-fg-body);
+	font-weight: 900;
+    width: 20px;
+    padding-left: 1px;
+}
+
+#settings-list .form-range .form-range-tick-label {
+	pointer-events: none;
+}
+
 
 /* other buttons */
 .btn-dl {
@@ -197,6 +246,7 @@ body.loading:after {
 .btn-full {
 	width: 100%;
 }
+
 
 /* tag system */
 .taglist {
@@ -234,6 +284,7 @@ body.loading:after {
 	background: color-mix(in srgb, var(--bs-bg-body) 35%, #FF0000 65%);
 	border-color: #FF0000FF;
 }
+
 
 /* folders */
 
@@ -401,6 +452,7 @@ body.loading:after {
 	content: 'ON';
 }
 
+
 /* keywords */
 
 body.is-dragging-keyword {
@@ -549,6 +601,9 @@ body.is-dragging-keyword #folders > details {
 	width: calc(50% - 5px);
 	box-sizing: border-box;
 	margin: 0;
+	text-wrap: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 #keyword-container div.keyword > div.card-body .tag:not(.tag-active):hover {
@@ -565,6 +620,7 @@ body.is-dragging-keyword #folders > details {
 #folders > details:not(.inactive) > div.accordion-body > div.keyword.inactive {
 	opacity: 0.4;
 }
+
 
 /* keyword toolbar & search */
 
@@ -747,6 +803,7 @@ body.is-dragging-keyword #folders > details {
 #toolbar-container.pinned .pin-toolbar .fa-thumbtack-slash {
 	transform: translate(5px, -5px);
 }
+
 
 /* generator */
 .generator-container {
