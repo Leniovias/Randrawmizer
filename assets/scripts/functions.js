@@ -1145,11 +1145,11 @@ function initSettings() {
 	$('#num-cat-1').closest(".form-range").css("--bs-range-fill", ((settings.randomizer.numCat1 ?? 1) / 5.0));
 	$('#num-cat-2').closest(".form-range").css("--bs-range-fill", ((settings.randomizer.numCat2 ?? 1) / 5.0));
 	$('#num-cat-3').closest(".form-range").css("--bs-range-fill", ((settings.randomizer.numCat3 ?? 1) / 5.0));
-	$('#num-cat-c').closest(".form-range").css("--bs-range-fill", ((settings.randomizer.numCatC ?? 1) / 5.0));
+	$('#num-cat-c').closest(".form-range").css("--bs-range-fill", ((settings.randomizer.numCatC ?? 0) / 5.0));
 	$('#num-cat-1 + .tooltip .tooltip-inner').text(settings.randomizer.numCat1 ?? 1);
 	$('#num-cat-2 + .tooltip .tooltip-inner').text(settings.randomizer.numCat2 ?? 1);
 	$('#num-cat-3 + .tooltip .tooltip-inner').text(settings.randomizer.numCat3 ?? 1);
-	$('#num-cat-c + .tooltip .tooltip-inner').text(settings.randomizer.numCatC ?? 1);
+	$('#num-cat-c + .tooltip .tooltip-inner').text(settings.randomizer.numCatC ?? 0);
 }
 
 function toggleSetting(elem, setting_category, setting_name) {
